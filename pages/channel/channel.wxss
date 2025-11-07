@@ -1,0 +1,151 @@
+@import "/app.wxss";
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  /* 关键：占满整个可视窗口 */
+  background-color: #ffffff;
+  position: relative;
+}
+
+
+.content-item {
+  margin: 10rpx auto 20rpx;
+  background: #fff;
+  width: 98%;
+  border-radius: 20rpx;
+}
+
+.content-item-img {
+  width: 100%;
+}
+
+.content-item-box {
+  font-size: 24rpx;
+  color: #333;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.content-item-title {
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.content-item-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  font-size: 22rpx;
+}
+
+.content-item-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.content-item-heart {
+  color: #c4c4c4;
+}
+
+/* ===== 蒙层动画 ===== */
+.mask {
+  position: fixed;
+  width: 100%;
+  height: 0rpx;
+  background-color: black;
+  z-index: 100;
+  bottom: 0;
+}
+
+.mask.show {
+  position: absolute;
+  z-index: 100000;
+  animation: Show_mv 0.8s linear forwards;
+}
+
+@keyframes Show_mv {
+  0% {
+    height: 0rpx;
+  }
+
+  100% {
+    height: 100%;
+  }
+}
+
+.hide {
+  position: fixed;
+  animation: Hide_mv 0.8s linear forwards;
+  z-index: 100;
+  display: flex;
+}
+
+@keyframes Hide_mv {
+  0% {
+    width: 100%;
+    height: 100%;
+  }
+
+  100% {
+    transform: translateY(-50%) scale(0.3);
+  }
+}
+
+/* ===== 蒙层动画 ===== */
+.mask {
+  position: fixed;
+  width: 100%;
+  height: 0rpx;
+  background-color: black;
+  z-index: 100;
+  bottom: 0;
+}
+
+.mask.show {
+  animation: Show_mv 0.8s linear forwards;
+}
+
+@keyframes Show_mv {
+  0% {
+    height: 0rpx;
+  }
+
+  100% {
+    height: 100%;
+  }
+}
+
+.hide {
+  position: fixed;
+  animation: Hide_mv 0.8s linear forwards;
+  z-index: 100;
+  display: flex;
+}
+
+@keyframes Hide_mv {
+  0% {
+    width: 100%;
+    height: 100%;
+  }
+
+  100% {
+    transform: translateY(-50%) scale(0.3);
+  }
+}
+
+.popup {
+  position: fixed;
+  z-index: 200;
+  top: 15.5%;
+  width: 100%;
+  height: 110rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+}

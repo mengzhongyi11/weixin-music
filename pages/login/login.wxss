@@ -1,0 +1,133 @@
+.container {
+  width: 100%;
+  height: 100rpx;
+}
+
+.container-icon {
+  position: fixed;
+  width: 250rpx;
+  height: 250rpx;
+  border-radius: 50%;
+  border: 2rpx solid #00bcd4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-icon image {
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+}
+
+.container-login {
+  margin-top: 130rpx;
+  height: 100rpx;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.login {
+  width: 50%;
+  height: 100%;
+}
+
+.regiter {
+  width: 50%;
+  height: 100%;
+}
+
+.text {
+  color: rgb(73, 185, 236);
+  font-size: 40rpx;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(50, 207, 207, 0.2);
+}
+
+.line {
+  width: 115rpx;
+  height: 10rpx;
+  margin-top: 5rpx;
+  border-radius: 50%;
+  background-color: rgba(12, 230, 230, 0.15);
+  box-shadow: 0 10px 15px rgba(50, 207, 207, 0.2); /* 阴影效果 */
+}
+
+.container-input {
+  width: 550rpx;
+  height: 340rpx;
+  margin-left: 100rpx;
+}
+
+.input {
+  height: 100rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.input text {
+  margin-top: 46rpx;
+  margin-left: 20rpx;
+  font-size: 33rpx;
+  font-weight: bold;
+}
+
+.input image {
+  margin-top: 36rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.box {
+  margin-top: 48rpx;
+  height: 40%;
+  width: 260rpx;
+  margin-left: 20rpx;
+}
+
+.box input {
+  height: 90%;
+  width: 300rpx;
+  margin-left: 10rpx;
+}
+
+.text-line {
+   height: 3rpx;
+   width: 500rpx;
+   background-color: black;
+}
+
+.container-but {
+  width: 400rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  background-color: #00bcd4;
+  margin-left: 170rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+}
+
+.Get {
+  width: 90%;
+  height: 45rpx;
+  margin-top: 5rpx;
+  margin-left: 350rpx;
+  color: #00bcd4;
+}
+
+
+.container-but text {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: underline;
+}
+
+page {
+  background-color: #ffffff;
+}
+

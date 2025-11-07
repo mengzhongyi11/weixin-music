@@ -1,0 +1,87 @@
+<view class="container-box">
+  <image src="/image/返回.png" style="position: fixed; top: 80rpx; width: 60rpx; height: 60rpx; left: 20rpx;" bind:tap="onReture" />
+  <view class="box-head">设置</view>
+</view>
+<view class="containers1">
+  <!-- <view class="box1">
+    <image wx:if="{{show == false}}" src="/image/我的小.png" class="box-img"></image>
+    <image wx:if="{{show == true}}" src="{{pic}}" class="box-img"></image>
+    <button data-index="4" bind:tap="onPullimg">修改</button>
+    
+  </view> -->
+  <view class="box1">
+    <view class="box-info">
+      <image src="/image/分销商管理.png" class="box-img"></image>
+      <text style="margin-top: 55rpx; margin-left: 50rpx; font-size: 29rpx;">昵称：</text>
+      <view class="dawn" wx:if="{{img[0] == '' || img[0] == 'hide'}}">{{nickname}}</view>
+      <view class="dawn" wx:if="{{img[0] == 'show'}}">
+        <input placeholder="请输入内容" data-index="0" bindinput="ChangeInfo"></input>
+      </view>
+      <image src="/image/向下箭头.png" data-index="0" class="img {{img[0]}}" bind:tap="onPullDown"></image>
+    </view>
+    <!-- <view class="dawn {{img[0]}}">
+      <input placeholder="请输入内容" data-index="0" bindinput="ChangeInfo"></input>
+      <button bind:tap="onChange" data-index="0">确定</button>
+    </view> -->
+  </view>
+  <view class="box1">
+    <view class="box-info">
+      <image src="/image/供应商.png" class="box-img"></image>
+      <text style="margin-top: 55rpx; margin-left: 50rpx; font-size: 29rpx;">账号：</text>
+      <view class="dawn" wx:if="{{img[1] == '' || img[1] == 'hide'}}">{{account}}</view>
+      <view class="dawn" wx:if="{{img[1] == 'show'}}">
+        <input placeholder="请输入内容" data-index="1" bindinput="ChangeInfo"></input>
+      </view>
+      <image src="/image/向下箭头.png" data-index="1" class="img {{img[1]}}" bind:tap="onPullDown"></image>
+    </view>
+    <!-- <view class="dawn {{img[1]}}">
+      <input placeholder="请输入内容" data-index="1" bindinput="ChangeInfo"></input>
+      <button bind:tap="onChange" data-index="1">确定</button>
+    </view> -->
+  </view>
+  <view class="box1">
+    <view class="box-info">
+      <image src="/image/lock.png" style="margin-left: 47rpx; width: 66rpx; height: 66rpx; border-radius: 0%;" class="box-img"></image>
+      <text style="margin-top: 55rpx; margin-left: 52rpx; font-size: 29rpx;">密码：</text>
+      <view class="dawn" wx:if="{{img[2] == '' || img[2] == 'hide'}}">-------------------</view>
+      <!-- <view class="dawn" wx:if="{{img[2] == 'show'}}">
+        <input placeholder="请输入内容" data-index="2" bindinput="ChangeInfo"></input>
+      </view> -->
+      <image src="/image/向下箭头.png" data-index="2" class="img {{img[2]}}" bind:tap="onPullDown"></image>
+    </view>
+    <!-- <view class="dawn {{img[2]}}">
+      <input password="true" placeholder="请输入内容" data-index="2" bindinput="ChangeInfo"></input>
+      <button bind:tap="onChange" data-index="2">确定</button>
+    </view> -->
+  </view>
+  <view class="box1">
+    <view class="box-info">
+      <image src="/image/ring pause.png" class="box-img" style="margin-left: 47rpx; width: 62rpx; height: 62rpx; border-radius: 0%;"></image>
+      <text style="margin-top: 55rpx; margin-left: 52rpx; font-size: 29rpx;">手机号码：</text>
+      <view class="dawn" wx:if="{{img[3] == '' || img[3] == 'hide'}}">{{phone}}</view>
+      <view class="dawn" wx:if="{{img[3] == 'show'}}">
+        <input placeholder="请输入内容" data-index="3" bindinput="ChangeInfo"></input>
+      </view>
+      <image src="/image/向下箭头.png" data-index="3" class="img {{img[3]}}" bind:tap="onPullDown"></image>
+    </view>
+    <!-- <view class="dawn {{img[3]}}">
+      <input placeholder="请输入内容" data-index="3" bindinput="ChangeInfo"></input>
+      <button bind:tap="onChange" data-index="3">确定</button>
+    </view> -->
+  </view>
+  <view class="box1" style="flex-direction: row;">
+    <image src="/image/logout.png" class="box-img" style="margin-top: 73rpx; margin-left: 47rpx; width: 62rpx; height: 62rpx; border-radius: 0%;"></image>
+    <text style="margin-top: 85rpx; margin-left: 52rpx; font-size: 29rpx;" bind:tap="logCut">登出</text>
+  </view>
+</view>
+
+<!-- <view class="bg-bt" wx:if="{{img[2]}}">
+  <view class="bg-bt-pass">
+    <text>请再次输入密码</text>
+    <input placeholder="请输入" password="true" data-index="2" bindinput="ChangeInfo"></input>
+    <view style="margin-top: 30rpx; height: 32%; width: 100%; display: flex; align-items: center; justify-content: center; flex-direction: row;">
+      <button type="default" style="width: 50%; height: 100%;" bind:tap="onCut" data-index="2">取消</button>
+      <button type="default" style="width: 50%; height: 100%;" bind:tap="onChange" data-index="2">确认</button>
+    </view>
+  </view>
+</view> -->

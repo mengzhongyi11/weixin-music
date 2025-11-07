@@ -1,0 +1,14 @@
+<view class="mask-share" wx:if="{{share}}"></view>
+
+<view class="container-share" wx:if="{{share}}">
+  <image style="width: 100%; height: 50%; border-top-left-radius: 20rpx;  border-top-right-radius: 20rpx;" src="{{data.al.picUrl || data.coverImgUrl || data.cover || data.picUrl}}" mode="aspectFill"></image>
+  <text style="margin-left: 30rpx; margin-top: 40rpx; font-size: 35rpx;">名字：{{data.name}}</text>
+  <input bindinput="Titleinput" style="margin-left: 30rpx; margin-top: 60rpx; color: #ff1a8d; font-size: 35rpx; width: 90%; height: 100rpx;" placeholder="设置你的标题"/>
+  <textarea bindinput="Descinput" class="share-input" placeholder="设置你的描述" auto-height show-confirm-bar="{{false}}" fixed />
+  <view class="ar-share">
+     <image style="margin-left: 20rpx; width: 55rpx; height: 55rpx; border-radius: 50%;" mode="aspectFill" src="{{user.pic}}"></image>
+     <view style="margin-left:15rpx;">{{user.nickname}}</view>
+     <view style="font-size: 30rpx; margin-left: 320rpx;" bind:tap="Cancel">取消</view>
+     <view style="font-size: 30rpx; margin-left: 80rpx;" bind:tap="Ensure">确定</view>
+  </view>
+</view>

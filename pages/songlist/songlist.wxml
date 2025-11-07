@@ -1,0 +1,47 @@
+<view class="box">
+  <image src="/image/返回_song.png" style="position: absolute; width:60rpx;height:60rpx;margin-left:20rpx;margin-top: 80rpx; z-index: 100;" bind:tap="onReture" />
+  <view class="container-text" style="background-image: url({{list.coverImgUrl}}); background-repeat: no-repeat; background-size: cover;">
+    <view class="container-day">歌 单</view>
+    <view class="mask-box"></view>
+    <view class="playname">{{list.name}}</view>
+    <view class="ar">
+      <image src="{{list.avatarUrl}}" mode="aspectFill"></image>
+      <view style="font-size: 27rpx; color: #ffffff; margin-top: 15rpx;">{{list.nickname}}</view>
+      <view class="imgs">
+        <image src="/image/分享 1.png" data-item="{{list}}" bind:tap="Share"></image>
+        <image wx:if="{{list.count == 0}}" src="/image/喜欢.png" data-item="{{list}}" bind:tap="handInset"></image>
+        <image wx:if="{{list.count == 1}}" src="/image/爱心fff.png" data-item="{{list}}" bind:tap="handInset"></image>
+      </view>
+    </view>
+  </view>
+
+  <view class="bg">
+    <view style="width: 100%; height: 100rpx; display: flex; flex-direction: row; align-items: center; border-bottom: 2rpx solid #ddd;">
+      <image src="/image/播放.png" bind:tap="onNext" style="width: 80rpx; height: 80rpx; margin-left: 20rpx;"></image>
+      <view style="font-size: 33rpx; margin-left: 20rpx;">播放全部</view>
+    </view>
+    <My-song list="{{playlists}}" bind:Inset="handleInset" bind:Share="handleShare"></My-song>
+  </view>
+
+  <movable-area class="drag-area">
+    <movable-view direction="all" style="position: relative;" inertia out-of-bounds scale scale-min="0.5" scale-max="3" x="500" y="70">
+      <listen_song id="showSong" bind:eventList="showList" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song>
+    </movable-view>
+  </movable-area>
+</view>
+
+<share data="{{data}}" share="{{share}}" type="{{type}}" user="{{user}}"></share>
+
+<van-popup show="{{ showPopup }}" round close-icon="close" position="bottom" custom-style="height: 60%" bind:close="onClose">
+  <view class="container1-head">
+    <text>播放歌曲</text>
+    <image src="/image/close.png" style="margin-left: 450rpx;" bind:tap="closeList"></image>
+  </view>
+  <view class="container2-head">
+    <image src="/image/听歌.png" bind:tap="handleListen" style="margin-left: 550rpx;"></image>
+    <image src="/image/删除.png" bind:tap="handDelete"></image>
+  </view>
+  <view class="container1">
+    <My-song list="{{Popuplist}}" showDelete="{{showDelete}}" Show="{{Show}}" storage="{{storage}}" bind:Inset="handleInset" bind:Delete="Delete"></My-song>
+  </view>
+</van-popup>

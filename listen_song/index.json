@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "van-popup": "/miniprogram_npm/@vant/weapp/popup/index",
+    "My-song" : "/Song/index",
+    "van-circle": "/miniprogram_npm/@vant/weapp/circle/index"
+  }
+}

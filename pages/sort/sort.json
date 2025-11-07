@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "listen_song" : "/listen_song/index"
+  },
+  "navigationStyle": "custom"
+}

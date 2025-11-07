@@ -1,0 +1,19 @@
+
+<view class="container">
+  <scroll-view scroll-y="true" style="height: 100%;">
+    <view class="list-day" wx:for="{{list}}">
+      <image src="{{item.picUrl}}"></image>
+      <view class="bg">
+        <text class="bg-song_name">{{item.name}}</text>
+        <view style="margin-top: 10rpx;">
+          <text class="bg-author_name">{{item.song.artists[0].name}}</text>
+          <text class="bg-author_name" style="margin-left: 20rpx;">{{item.song.artists[1].name}}</text>
+        </view>
+      </view>
+      <view class="icon">
+         <image src="/image/1_music73.png" bind:tap="Inset" data-index="{{index}}"></image>
+         <image src="/image/1_music89.png"></image>
+      </view>
+    </view>
+  </scroll-view>
+</view>

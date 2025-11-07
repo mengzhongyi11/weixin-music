@@ -1,0 +1,119 @@
+<!-- <view class="container {{show1}} {{bottom ? 'bottom' : ''}}" hidden="{{hide}}">
+  <view class="list-day">
+    <image wx:if="{{idx==0}}" src="https://tse1-mm.cn.bing.net/th/id/OIP-C.xS5b8ovLnMCK4Z90bXZUpgHaHd?w=195&h=196&c=7&r=0&o=5&dpr=1.3&pid=1.7"></image>
+    <image wx:if="{{idx==1}}" src="{{data.al.picUrl || data.picUrl}}" class="list-day-image {{song}}" style="border-radius: 50%;" bind:tap="toSong"></image>
+    <view class="bg" wx:if="{{idx==0}}">
+      <text style="font-weight: bold; font-size: 37rpx; margin-left: 10rpx; margin-top: 34rpx;">没有可播放的歌</text>
+    </view>
+    <view class="bg" wx:if="{{idx==1}}" bind:tap="toSong">
+      <text class="bg-song_name">{{data.name}}</text>
+      <view style="margin-top: 10rpx;">
+        <text class="bg-author_name">{{data.ar[0].name || data.song.artists[0].name}}</text>
+        <text class="bg-author_name" style="margin-left: 20rpx;">{{data.song.artists[1].name}}</text>
+      </view>
+    </view>
+    <view class="icon" wx:if="{{idx==0}}">
+      <image src="/image/播放列表.png" bind:tap="showList"></image>
+    </view>
+    <view class="icon" wx:if="{{idx==1}}">
+      <image src="/image/1_music82.png" bind:tap="handNext"></image>
+      <image src="/image/1_music73.png" bind:tap="stopSong" wx:if="{{count == 0}}"></image>
+      <image src="/image/1_music87.png" bind:tap="playSong" wx:if="{{count == 1}}"></image>
+      <image src="/image/1_music89.png"></image>
+      <image src="/image/播放列表.png" bind:tap="showList" style="height: 50rpx; width: 50rpx;"></image>
+    </view>
+  </view>
+  <view class="containers {{show1}} {{bottom ? 'bottom-view' : ''}}">
+    <view class="container-view" style="--d: 32"></view>
+    <view class="container-view" style="--d: 21"></view>
+    <view class="container-view" style="--d: 30"></view>
+    <view class="container-view" style="--d: 29"></view>
+    <view class="container-view" style="--d: 28"></view>
+    <view class="container-view" style="--d: 27"></view>
+    <view class="container-view" style="--d: 26"></view>
+    <view class="container-view" style="--d: 25"></view>
+    <view class="container-view" style="--d: 24"></view>
+    <view class="container-view" style="--d: 23"></view>
+    <view class="container-view" style="--d: 22"></view>
+    <view class="container-view" style="--d: 21"></view>
+    <view class="container-view" style="--d: 20"></view>
+    <view class="container-view" style="--d: 19"></view>
+    <view class="container-view" style="--d: 18"></view>
+    <view class="container-view" style="--d: 17"></view>
+    <view class="container-view" style="--d: 16"></view>
+    <view class="container-view" style="--d: 15"></view>
+    <view class="container-view" style="--d: 14"></view>
+    <view class="container-view" style="--d: 13"></view>
+    <view class="container-view" style="--d: 12"></view>
+    <view class="container-view" style="--d: 11"></view>
+    <view class="container-view" style="--d: 10"></view>
+    <view class="container-view" style="--d: 9"></view>
+    <view class="container-view" style="--d: 8"></view>
+    <view class="container-view" style="--d: 7"></view>
+    <view class="container-view" style="--d: 6"></view>
+    <view class="container-view" style="--d: 5"></view>
+    <view class="container-view" style="--d: 4"></view>
+    <view class="container-view" style="--d: 3"></view>
+    <view class="container-view" style="--d: 2"></view>
+    <view class="container-view" style="--d: 1"></view>
+    <view class="container-view" style="--d: 0"></view>
+    <view class="container-view" style="--d: 1"></view>
+    <view class="container-view" style="--d: 2"></view>
+    <view class="container-view" style="--d: 3"></view>
+    <view class="container-view" style="--d: 4"></view>
+    <view class="container-view" style="--d: 5"></view>
+    <view class="container-view" style="--d: 6"></view>
+    <view class="container-view" style="--d: 7"></view>
+    <view class="container-view" style="--d: 8"></view>
+    <view class="container-view" style="--d: 9"></view>
+    <view class="container-view" style="--d: 10"></view>
+    <view class="container-view" style="--d: 12"></view>
+    <view class="container-view" style="--d: 13"></view>
+    <view class="container-view" style="--d: 14"></view>
+    <view class="container-view" style="--d: 15"></view>
+    <view class="container-view" style="--d: 16"></view>
+    <view class="container-view" style="--d: 17"></view>
+    <view class="container-view" style="--d: 18"></view>
+    <view class="container-view" style="--d: 19"></view>
+    <view class="container-view" style="--d: 20"></view>
+    <view class="container-view" style="--d: 21"></view>
+    <view class="container-view" style="--d: 22"></view>
+    <view class="container-view" style="--d: 23"></view>
+    <view class="container-view" style="--d: 24"></view>
+    <view class="container-view" style="--d: 25"></view>
+    <view class="container-view" style="--d: 26"></view>
+    <view class="container-view" style="--d: 27"></view>
+    <view class="container-view" style="--d: 28"></view>
+    <view class="container-view" style="--d: 29"></view>
+    <view class="container-view" style="--d: 30"></view>
+    <view class="container-view" style="--d: 31"></view>
+    <view class="container-view" style="--d: 32"></view>
+  </view>
+</view> -->
+
+<view class="movable-image">
+  <view class="half-circle {{float}}" bind:tap="onPull">
+    <van-circle value="{{ value }}" size="68" stroke-width="4" layer-color="#e0e0e0" color="#ff5252" />
+    <image wx:if="{{idx==0}}" class="half-circle-image" src="/image/gramophone_record.png" />
+    <image wx:if="{{idx==1}}" src="{{data.al.picUrl || data.picUrl || data.data.picUrl || data.data.al.picUrl}}" class="list-day-image {{song}}"/>
+    <image wx:if="{{idx==1 && float == ''}}" src="{{data.al.picUrl || data.picUrl || data.data.picUrl || data.data.al.picUrl}}" class="list-day-image {{song}}" bind:tap="toSong" />
+  </view>
+</view>
+<view class="movable-pull {{pull}}">
+  <image src="/image/1_music87.png" class="img1" bind:tap="playSong" wx:if="{{count == 1}}"></image>
+  <image src="/image/1_music73.png" bind:tap="stopSong" class="img1" wx:if="{{count == 0}}"></image>
+  <image src="/image/1_music82.png" class="img1" bind:tap="handNext"></image>
+  <image src="/image/1_music89.png" wx:if="{{data.id == null || data.data.id}}" class="img1" style="margin-top: 120rpx;"></image>
+  <image src="/image/1_music89.png" wx:if="{{data.count == 0 || data.data.count}}" class="img1" data-item="{{data}}" bind:tap="onHeart" style="margin-top: 120rpx;"></image>
+  <image src="/image/follow-fill.png" wx:if="{{data.count == 1 || data.data.count}}" class="img1" data-item="{{data}}" bind:tap="onHeart" style="margin-top: 120rpx;"></image>
+  <image src="/image/播放列表.png" wx:if="{{ NOlogin == false}}" bind:tap="showList" style="width: 50rpx; height: 50rpx;  margin-left: 30rpx; margin-top: 15rpx"></image>
+</view>
+
+<!-- <view wx:if="{{idx==1}}" class="imfor">
+  <view class="imfor-text name">
+    <text wx:for="{{data.name ||data.data.name}}" wx:key="index">{{item}}</text>
+  </view>
+  <view class="imfor-text artist" style="margin-top: 30rpx;">
+    <text wx:for="{{data.ar[0].name || data.data.ar[0].name || data.song.artists[0].name}}" wx:key="index">{{item}}</text>
+  </view>
+</view> -->

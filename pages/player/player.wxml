@@ -1,0 +1,94 @@
+<view class="page" wx:if="{{NOlogin == false}}">
+  <scroll-view scroll-y="true" class="bg-list" refresher-enabled refresher-triggered="{{triggered}}" refresher-background="#f5f5f5" bindrefresherrefresh="onRefresh">
+    <view wx:for="{{List}}" wx:key="index" class="bg-list-item">
+      <view class="bg-list-item-head">
+        <view style="width: 100rpx; height: 100rpx;">
+          <image class="bg-list-item-head-image" src="{{item.pic}}" mode="aspectFill"></image>
+        </view>
+        <view style="height: 100%; width: 500rpx; display: flex; flex-direction: column;">
+          <text>{{item.nickname}}</text>
+          <view style="letter-spacing: 4rpx; margin-top: 5rpx; margin-left: 30rpx; color: rgb(105, 105, 105);">{{item.time}}</view>
+        </view>
+        <view class="bg-end-imgs">
+          <image class="bg-end-img" src="/image/眼睛.png"></image>
+          <view class="bg-end-imgs-text">50</view>
+        </view>
+        <view class="type">
+          <image src="{{item.url}}"></image>
+          <view class="type-text">{{item.type}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.type == '视频'}}" class="bg-body">
+        <view style="width: 100%;">
+          <view class="strong"># {{item.strong}} #</view>
+          <view class="desc">{{item.desc}}</view>
+        </view>
+        <image class="bg-body-img" bind:tap="access" data-item="{{item}}" mode="aspectFill" src="{{item.item[0].cover}}"></image>
+      </view>
+
+      <view wx:if="{{item.type == '歌单'}}" style="margin-left: 100rpx; width: 85%; display: flex; flex-direction: row;">
+        <view class="left">
+          <view style="width: 100%;">
+            <view class="strong"># {{item.strong}} #</view>
+            <view class="desc">{{item.desc}}</view>
+            <view style="display: flex; align-items: center;">
+              <image style="width: 70rpx; height: 70rpx; border-radius: 50%;" src="{{item.item[0].data.avatarUrl || item.item[0].avatarUrl}}"></image>
+              <text style="margin-left: 10rpx;">{{item.item[0].data.nickname || item.item[0].nickname}}</text>
+            </view>
+            <view>{{item.item[0].data.name || item.item[0].name}}</view>
+          </view>
+        </view>
+        <view class="right">
+          <image class="bg-right-img" bind:tap="access" data-item="{{item}}" mode="aspectFill" src="{{item.item[0].data.coverImgUrl || item.item[0].coverImgUrl}}"></image>
+        </view>
+      </view>
+
+      <view wx:if="{{item.type == '歌曲'}}" class="bg-body" style="min-height: 200rpx;">
+        <view style="width: 100%;">
+          <view class="strong"># {{item.strong}} #</view>
+          <view class="desc">{{item.desc}}</view>
+        </view>
+        <view class="list-day" wx:for="{{item.item}}" wx:key="songIdx">
+          <image src="{{item.al.picUrl || item.picUrl || item.data.al.picUrl || item.data.picUrl}}"></image>
+          <view class="bg">
+            <text class="bg-song_name">{{item.name || item.data.name}}</text>
+            <text class="bg-author_name">{{item.data.artists[0].name || item.ar[0].name || item.data.ar[0].name}}</text>
+          </view>
+          <view class="icon">
+            <image src="/image/1_music73.png" bind:tap="access" data-item="{{item}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<movable-area wx:if="{{shows == 2}}" class="drag-area">
+  <movable-view direction="all" style="position: relative;" inertia out-of-bounds scale scale-min="0.5" scale-max="3" x="500" y="70">
+    <listen_song id="showSong" bind:eventList="showList" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song>
+  </movable-view>
+</movable-area>
+
+<van-popup show="{{ showPopup }}" round close-icon="close" position="bottom" custom-style="height: 60%" bind:close="onClose">
+  <view class="container1-head">
+    <text>播放歌曲</text>
+    <image src="/image/close.png" style="margin-left: 450rpx;" bind:tap="closeList"></image>
+  </view>
+  <view class="container2-head">
+    <image src="/image/听歌.png" bind:tap="handleListen" style="margin-left: 550rpx;"></image>
+    <image src="/image/删除.png" bind:tap="handDelete"></image>
+  </view>
+  <view class="container1">
+    <My-song list="{{Popuplist}}" showDelete="{{showDelete}}" songlist="{{Show}}" storage="{{storage}}" bind:Inset="handleInset" bind:Delete="Delete"></My-song>
+  </view>
+</van-popup>
+
+<view class="addDy">
+  <image src="/image/add(1).png" bind:tap="gotoDy"></image>
+</view>
+
+
+<view wx:if="{{NOlogin == true}}" style="position: fixed; top: 50%; left: 37%; font-size: 36rpx; letter-spacing: 15rpx; color: rgb(97, 97, 97);">
+   你未登录
+</view>

@@ -1,0 +1,178 @@
+<swiper style="width: 100%; height: 100%; " vertical="true" current="{{currentItemIndex}}" bindchange="handNext">
+  <swiper-item style="width: 100%; height: 100%; overflow-y: auto;" wx:for="{{list_url}}" wx:key="index">
+    <view style="width: 100%; height: 100%; border-radius: 20rpx;">
+      <view class="bg-head">
+        <image src="/image/返回_song.png" style="width: 60rpx; height: 60rpx; position: fixed; top: 7%; z-index: 2000; left: 1.5%;" bind:tap="onReture">
+        </image>
+      </view>
+      <video wx:if="{{currentItemIndex == index }}" autoplay="true" class="video" play-btn-position="center" object-fit="cover" src="{{item}}" bindplay="onPlay" bindpause="onPause" controls="false" id="myVideo"></video>
+      <view class="show-mv_list {{active}}">
+        <view style="height: 150rpx; width: 100%;">
+          <image src="{{mv_list[index].img || mv_list[index].data.img || mv_list[index].pic}}" style="margin-left: 30rpx; width: 110rpx; height: 110rpx; border-radius: 50%;" mode="aspectFill"></image>
+        </view>
+
+        <view wx:if="{{mv_list[index].data.NOT_ar == 0 && friend == false && friends == false}}" style="width: 100%; height: 130rpx; display: flex; flex-direction: row;">
+          <text style="color: #00bcd4; font-size: 37rpx;">{{mv_list[index].data.artistName || mv_list[index].pic}}</text>
+          <view class="list-box" wx:if="{{ar==false}}" data-item="{{mv_list[index]}}" bind:tap="handFriend">加好友</view>
+        </view>
+        <view wx:if="{{mv_list[index].data.NOT_ar == 0 && friend == true}}" style="width: 100%; height: 130rpx; display: flex; flex-direction: row;">
+          <text style="color: #00bcd4; font-size: 37rpx;">{{mv_list[index].data.artistName}}</text>
+          <view class="list-box" data-item="{{mv_list[index]}}" bind:tap="handFriend">好友</view>
+        </view>
+
+
+
+        <view wx:if="{{friends == true}}" style="width: 100%; height: 130rpx; display: flex; flex-direction: row;">
+          <text style="color: #00bcd4; font-size: 37rpx;">{{mv_list[index].data.artistName}}</text>
+        </view>
+
+        <view wx:if="{{focus==false && mv_list[index].data.NOT_ar == undefined}}" style="width: 100%; height: 130rpx; display: flex; flex-direction: row;">
+          <text style="color: #00bcd4; font-size: 37rpx;">{{mv_list[index].data.artistName}}</text>
+          <view class="list-box" data-item="{{mv_list[index]}}" bind:tap="handFocus">关注</view>
+        </view>
+        <view wx:if="{{focus==true}}" style="width: 100%; height: 130rpx; display: flex; flex-direction: row;">
+          <text style="color: #00bcd4; font-size: 37rpx;">{{mv_list[index].data.artistName}}</text>
+          <view class="list-box" bind:tap="handChangeFocus" data-item="{{mv_list[index]}}">已关注</view>
+        </view>
+        <view style="color: #fff; font-size: 35rpx; white-space: pre-wrap;" class="{{active}}">{{desc[index]}}</view>
+      </view>
+      <image src="/image/arrow-down.png" class="list-img {{active}}" bind:tap="Active"></image>
+      <!-- <image src="/image/返回_song.png" style="width: 100rpx; height: 100rpx; position: fixed; top: 25%; z-index: 2000;"></image> -->
+
+      <view class="list-iocn">
+        <image wx:if="{{mv_list[index].count == 0}}" src="/image/爱心fff.png" bind:tap="onHeart" data-index="{{index}}" style="height: 80rpx; width: 80rpx;"></image>
+        <image wx:if="{{mv_list[index].count == 1}}" src="/image/爱心.png" bind:tap="onHeart" data-index="{{index}}"></image>
+        <image src="/image/留言-fill.png" style="width: 80rpx; height: 80rpx;" bind:tap="handShow"></image>
+        <image src="/image/forward_fill.png" style="width: 80rpx; height: 80rpx;" data-item="{{mv_list[index].data}}" bind:tap="Share"></image>
+      </view>
+    </view>
+  </swiper-item>
+</swiper>
+
+<van-popup show="{{ show_up }}" round closeable close-icon-position="top-right" position="bottom" duration="0" custom-style="height: 70%; transition: transform 1s;" bind:close="onClose" wx:for="{{list_url}}" wx:key="index" wx:if="{{currentItemIndex == index }}">
+
+  <view class="comment {{write}}">
+    <view wx:if="{{write === ''}}" class="comment-bg" bindtap="goComment">
+      <text>快来发表你的评论吧</text>
+    </view>
+    <image class="comment-img" wx:if="{{write === ''}}" src="/image/send-fill.png"></image>
+
+    <view wx:if="{{write === 'write'}}" class="comment-expand">
+      <textarea class="comment-input" bindinput="getCommont" placeholder="快来发表你的评论吧" auto-height show-confirm-bar="{{false}}" fixed />
+      <view style="height: 70rpx; width: 100%; display: flex; flex-direction: row;">
+        <image bind:tap="handChangeCommont" class="close" src="/image/close.png"></image>
+        <image class="comment-expand-image" wx:if="{{change == false}}" src="/image/send-fill.png"></image>
+        <image class="comment-expand-image" bind:tap="handAddSecondcommont" wx:if="{{change == true && seconds ==true}}" src="/image/send-fill (1).png"></image>
+        <image class="comment-expand-image" bind:tap="handAddcommont" wx:if="{{change == true && seconds == false}}" src="/image/send-fill (1).png"></image>
+      </view>
+    </view>
+  </view>
+  <view class="bg-artist">{{mv_list[index].data.artistName}}： {{desc[index]}}</view>
+  <view class="bg-line"></view>
+  <view style="margin-top: 130rpx; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+    <scroll-view scroll-y="true" style="height: 830rpx;" enable-flex type="list" scroll-anchoring>
+      <view wx:for="{{Commont}}" wx:key="index" style="display: flex; align-items: center; justify-content: center;">
+        <view class="bg-text">
+          <view class="bg-per">
+            <image class="bg-pic" src="{{item.pic}}"></image>
+            <view class="bg-name">{{item.nickname}}</view>
+          </view>
+          <view>
+            <view style="margin-left: 200rpx; display: flex; flex-direction: row;">
+              <view style="display: flex; font-size: 38rpx; width: 65%;">
+                <view style="display: block; white-space: normal; word-break: break-all;">{{item.comment}}</view>
+              </view>
+              <view style="position: relative; bottom: 0; margin-left: 10rpx;" bind:tap="handSecondCommont" data-idx="{{index}}">回复</view>
+            </view>
+
+            <view style="margin-top: 20rpx; display: flex; flex-direction: row;" wx:if="{{idx !== index}}" data-idx="{{index}}" bind:tap="handSecond">
+              <view class="second-commend-bt"></view>
+              <view class="second-commend-hand" wx:if="{{item.secondData.secondComments !== undefined}}"> 展开{{item.secondData.secondComments.length}}条回复</view>
+              <view style="margin-left: 150rpx;">
+                <text class="cuIcon-appreciatefill margin-lr-xs"></text> 20
+                <text class="cuIcon-messagefill margin-lr-xs"></text> 30
+              </view>
+            </view>
+
+            <scroll-view scroll-y="true" style="height: auto;" wx:if="{{idx === index && second == false}}">
+              <view wx:for="{{Commont[idx].secondData.secondComments}}" wx:for-item="comment" wx:for-index="cIndex" wx:key="index" style="display: flex; align-items: center; justify-content: center;">
+                <view class="bg-second-text">
+                  <view class="bg-second-per">
+                    <image class="bg-second-pic" src="{{comment.pic}}"></image>
+                    <view class="bg-second-name">{{comment.nickname}}</view>
+                  </view>
+                  <view>
+                    <view style="margin-left: 200rpx; display: flex; flex-direction: row;">
+                      <view style="display: flex; font-size: 34rpx; width: 65%;">
+                        <view style="display: block; white-space: normal; word-break: break-all;">{{comment.text}}</view>
+                      </view>
+                    </view>
+
+                    <view style="margin-top: 20rpx; display: flex; flex-direction: row;">
+                      <view class="second-commend-hand" bind:tap="handChangeSecond" wx:if="{{cIndex + 1 ==  Commont[idx].secondData.secondComments.length}}"> 收回</view>
+                      <view style="margin-left: 400rpx;">
+                        <text class="cuIcon-appreciatefill margin-lr-xs"></text> 20
+                      </view>
+                    </view>
+
+                  </view>
+                </view>
+              </view>
+
+              <!-- <view class="bg-text" wx:if="{{idx === index && comment == '1'}}">
+                <view class="bg-per">
+                  <image class="bg-pic" src="{{pic}}"></image>
+                  <view class="bg-name">{{nickname}}</view>
+                  <button class="bg-bt" bind:tap="handChangeCommont">取消</button>
+                  <button class="bg-bt" bind:tap="handAddSecondcommont">确定</button>
+                </view>
+                <view class="bg-per-text">
+                  <view style="background-color: #f5f5f5; height: 200rpx;">
+                    <input bindinput="getCommont"></input>
+                  </view>
+                </view>
+              </view> -->
+
+              <!-- <view style="margin-top: 100rpx; margin-left: 300rpx; font-size: 32rpx;" bind:tap="handSecondCommonts" wx:if="{{comment == '0' && idx == index}}">+ 添加评论</view> -->
+            </scroll-view>
+
+            <!-- <view>
+              <view class="bg-text" wx:if="{{idx == index && second == '1'}}">
+                <view class="bg-per">
+                  <image class="bg-pic" src="{{pic}}"></image>
+                  <view class="bg-name">{{nickname}}</view>
+                  <button class="bg-bt" bind:tap="handChangeSecondCommont">取消</button>
+                  <button class="bg-bt" bind:tap="handAddSecondcommont">确定</button>
+                </view>
+                <view class="bg-per-text">
+                  <view style="background-color: #f5f5f5; height: 200rpx;">
+                    <input bindinput="getCommont"></input>
+                  </view>
+                </view>
+              </view>
+            </view> -->
+          </view>
+        </view>
+
+      </view>
+
+      <!-- <view class="bg-text" wx:if="{{commont == '1'}}">
+        <view class="bg-per">
+          <image class="bg-pic" src="{{pic}}"></image>
+          <view class="bg-name">{{nickname}}</view>
+          <button class="bg-bt" bind:tap="handChangeCommont">取消</button>
+          <button class="bg-bt" bind:tap="handAddcommont">确定</button>
+        </view>
+        <view class="bg-per-text">
+          <view style="background-color: #f5f5f5; height: 200rpx;">
+            <input bindinput="getCommont"></input>
+          </view>
+        </view>
+      </view> -->
+
+      <!-- <view style="margin-top: 100rpx; margin-left: 300rpx; font-size: 36rpx;" bind:tap="handCommont" wx:if="{{commont == '0'}}">+ 添加评论</view> -->
+    </scroll-view>
+  </view>
+</van-popup>
+
+<share data="{{data}}" share="{{share}}" type="{{type}}" user="{{user}}"></share>

@@ -1,0 +1,127 @@
+<view class="page">
+  <view class="page-head">
+    <image src="/image/返回.png" style="position: absolute; width:60rpx;height:60rpx;margin-left:20rpx;margin-top: 120rpx;" bind:tap="onReture" />
+    <view class="page-head-text">{{Name}}</view>
+  </view>
+
+  <view class="bg" wx:if="{{index == 0}}">
+    <view style="width: 100%; height: 100rpx; display: flex; flex-direction: row; align-items: center; border-bottom: 2rpx solid #ddd;">
+      <image src="/image/播放.png" style="width: 80rpx; height: 80rpx; margin-left: 20rpx;"></image>
+      <view style="font-size: 33rpx; margin-left: 20rpx;">播放全部</view>
+    </view>
+    <My-song list="{{songlist}}" songlist="{{song}}" bind:Inset="handleInset" bind:Share="handleShare"></My-song>
+
+    <movable-area class="drag-area" wx:if="{{index == 0}}">
+      <movable-view direction="all" style="position: relative;" inertia out-of-bounds scale scale-min="0.5" scale-max="3" x="500" y="70">
+        <listen_song id="showSong" bind:eventList="showList" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song>
+      </movable-view>
+    </movable-area>
+  </view>
+
+  <view class="bg-play" wx:if="{{index == 1}}">
+    <view class="content">
+      <view class="content-left">
+        <block wx:for="{{playlist}}" wx:key="list">
+          <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==0}}"></template>
+        </block>
+      </view>
+      <view class="content-right">
+        <block wx:for="{{playlist}}" wx:key="list">
+          <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==1}}"></template>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view class="pages" wx:if="{{index == 2}}">
+    <scroll-view scroll-y="true" style="width: 100%; height: 1420rpx; position: absolute;" class="{{hide}}">
+      <view style="height: 100%; width: 100%; display: flex; flex-direction: row;">
+        <view class="swiper-left">
+          <view wx:for="{{mv_list}}" wx:key="index" wx:if="{{index % 2 == 0}}">
+            <view class="content-item1" data-index="{{index}}" bind:tap="changeImg">
+              <image src="{{item.data.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}"></image>
+              <view class="content-item-box1">
+                <view class="content-item-title1">{{item.data.name}}</view>
+                <view class="content-item-name1">
+                  <view style="display: flex; flex-direction: row;">
+                    <image src="{{item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar1"></image>
+                    <view>{{item.data.artistName}}</view>
+                  </view>
+                  <view class="content-item-heart1">{{item.data.playCount}}</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="swiper-left">
+          <view wx:for="{{mv_list}}" wx:key="index" wx:if="{{index % 2 == 1}}">
+            <view class="content-item1" data-index="{{index}}" bind:tap="changeImg">
+              <image src="{{item.data.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}"></image>
+              <view class="content-item-box1">
+                <view class="content-item-title1">{{item.data.name}}</view>
+                <view class="content-item-name1">
+                  <view style="display: flex; flex-direction: row;">
+                    <image src="{{item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar1"></image>
+                    <view>{{item.data.artistName}}</view>
+                  </view>
+                  <view class="content-item-heart1">{{item.data.playCount}}</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="bg-play" wx:if="{{index == 3}}">
+    <view class="foucs" wx:for="{{friend}}">
+      <image bind:tap="goFriend" data-item="{{item}}" class="foucs-img" src="{{item.pic}}"></image>
+      <view class="foucs-ar" bind:tap="goFriend" data-item="{{item}}">
+        <view class="foucs-ar-text1">{{item.nickname}}</view>
+        <view class="foucs-ar-text2">{{item.phone}}</view>
+      </view>
+      <view data-item="{{item}}" bind:tap="handChangeFriend" class="body-bg-foucs">
+        <view>删除好友</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bg-play" wx:if="{{index == 4}}">
+    <view class="foucs" wx:for="{{artist}}">
+      <image bind:tap="gotoAr" data-item="{{item}}" class="foucs-img" src="{{item.cover}}"></image>
+      <view class="foucs-ar" bind:tap="gotoAr" data-item="{{item}}">
+        <view class="foucs-ar-text1">{{item.name}}</view>
+        <view class="foucs-ar-text2">{{item.alias[0]}}</view>
+      </view>
+      <view data-item="{{item}}" bind:tap="handChangeFocus" class="body-bg-foucs">
+        <view>取消关注</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{show1}}" class="mask {{show1}}">
+  <videos bind:inset="handInset" bindmyevent="handleChildEvent" mv_list="{{mv_list}}" list_url="{{list_url}}" currentItemIndex="{{currentItemIndex}}" desc="{{desc}}" show="{{show1}}">
+  </videos>
+</view>
+
+<template name="item-data">
+  <view class="content-item">
+    <image src="{{data.coverImgUrl}}" class="content-item-img" mode="widthFix" data-index="{{index}}" bind:tap="goto"></image>
+    <view class="content-item-box">
+      <view class="content-item-title">{{data.name}}</view>
+      <view class="content-item-name">
+        <view style="display: flex; flex-direction: row;">
+          <image src="{{data.avatarUrl}}" mode="aspectFill" class="content-item-avatar"></image>
+          <view>{{data.nickname}}</view>
+        </view>
+      </view>
+      <view style="display: flex; flex-direction: row;">
+        <view wx:for="{{data.tags}}">
+          <view class="content-item-heart">{{item}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

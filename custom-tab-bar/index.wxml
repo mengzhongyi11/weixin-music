@@ -1,0 +1,140 @@
+<!-- <view class="tabbar flex-row">
+  <block wx:for="{{list}}" wx:key="*this">
+    <view class="tabbar-item flex-column j_c {{selected == index ? 'active' : ''}}"
+          data-url="{{item.pagePath}}" 
+          data-index="{{index}}"
+          catch:tap="switchTab">
+      <image src="{{item.iconPath}}" mode="aspectFill" class="tabbar-item-icon"></image>
+      <view class="tabbar-item-text">{{item.text}}</view>
+    </view>
+  </block>
+</view> -->
+
+<view class="container-head">
+  <view class="scroll-box">
+    <view wx:for="{{list}}" wx:key="id" class="list {{selected === index ? 'active' : ''}}" data-index="{{index}}" data-url="{{item.pagePath}}" catch:tap="switchTab">
+      <view class="list-bg">{{item.text}}</view>
+    </view>
+  </view>
+  <image class="container-image" src="/image/搜索 (1).png" bind:tap="goSearch" />
+
+  <view class="mask-bg {{className}}">
+    <image style="width: 100%; height: 100%; border-radius: 50%;" mode="aspectFill" src="https://tse4-mm.cn.bing.net/th/id/OIP-C.NvQXOHy-6rk3ku2dZnbUmwHaQD?w=208&h=362&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"></image>
+  </view>
+  <view class="btn">
+    <view class="show-btn {{className}}" catch:tap="handleClick">
+      <image src="/image/箭头 下.png"></image>
+    </view>
+  </view>
+
+  <view class="img-mask {{className}}">
+    <image style="width: 100%; height: 60%;" mode="aspectFill" src="https://tse4-mm.cn.bing.net/th/id/OIP-C.NvQXOHy-6rk3ku2dZnbUmwHaQD?w=208&h=362&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"></image>
+  </view>
+
+  <view class="Icon" hidden="{{hidden}}">
+    <view class="item">
+      <image wx:if="{{img == false && show == false}}" mode="aspectFill" style="width: 70%; height: 70%;" src="/image/我的小.png" bind:tap="iconLogin"></image>
+      <image wx:if="{{img == false && show == true}}" data-index="4" bind:tap="onPullimg" mode="aspectFill" style="width: 70%; height: 70%;" src="/image/我的小.png"></image>
+      <image wx:if="{{img == true}}" data-index="4" bind:tap="onPullimg" src="{{pic}}" mode="aspectFill" style="width: 130rpx; height: 130rpx; border-radius: 50%;"></image>
+    </view>
+    <text class="Icon-text">{{nickname}}</text>
+  </view>
+
+  <view class="menu" hidden="{{hidden}}">
+    <view class="menu-mask">
+      <view class="menu-mask-box">
+        <view wx:if="{{write_sign==''}}" style="display: flex; flex-direction: row;">
+          <view wx:if="{{sign==''}}">这个人很懒，什么都没有留下</view>
+          <view wx:if="{{sign!==''}}">{{sign}}</view>
+          <image class="menu-mask-box-img" style="margin-left: 10rpx;" data-index="1" bind:tap="write" src="/image/创作.png"></image>
+        </view>
+        <view wx:if="{{write_sign=='1'}}">
+          <textarea class="textarea" placeholder="请输入" bindinput="ensure_sige" auto-height show-confirm-bar="{{false}}" fixed />
+          <image class="menu-mask-box-img" style="margin-left: 10rpx;" data-index="1" bind:tap="writeEnsure" src="/image/创作1.png"></image>
+        </view>
+      </view>
+      <view class="menu-mask-box1">
+        <view wx:if="{{write_day==''}}" style="display: flex; flex-direction: row;">
+          <text>生日：{{day}}</text>
+          <image class="menu-mask-box-img" data-index="1" style="margin-left: 400rpx;" data-index="2" bind:tap="write" src="/image/创作.png"></image>
+        </view>
+        <view style="display: flex; flex-direction: row;" wx:if="{{write_day=='2'}}">
+           <text>生日：</text>
+           <input style="width: 200rpx;" bindinput="ensure" placeholder="请输入"/>
+           <image class="menu-mask-box-img" data-index="2" bind:tap="writeEnsure" style="margin-left: 320rpx;" data-index="2" src="/image/创作1.png"></image>
+        </view>
+      </view>
+    </view>
+    <view class="menu-box">
+      <view class="menu-mask-box2">
+        <text>电话号码：{{phone}}</text>
+      </view>
+    </view>
+
+    <view class="menu-box1">
+      <view style="display: flex; align-items: center; width: 100%; height: 80rpx; font-size: 38rpx; font-weight: bold;">
+        <text style="margin-left: 40rpx;">个人仓库</text>
+      </view>
+      <view class="menu-box-item" data-count="0" bind:tap="redHeart">
+        <image src="/image/follow-fill.png"></image>
+        <text>红心歌曲</text>
+        <image style="width: 50rpx; height: 50rpx; position: absolute; right: 20rpx;" src="/image/arrow-right.png"></image>
+      </view>
+      <view class="menu-box-item" data-count="1" bind:tap="redHeart">
+        <image src="/image/fanqu_画板 1.png"></image>
+        <text>红心歌单</text>
+        <image style="width: 50rpx; height: 50rpx; position: absolute; right: 20rpx;" src="/image/arrow-right.png"></image>
+      </view>
+      <view class="menu-box-item" data-count="2" bind:tap="redHeart">
+        <image src="/image/luyinfang_画板 1.png"></image>
+        <text>红心视频</text>
+        <image style="width: 50rpx; height: 50rpx; position: absolute; right: 20rpx;" src="/image/arrow-right.png"></image>
+      </view>
+      <view class="menu-box-item" data-count="3" bind:tap="redHeart">
+        <image style="width: 57rpx; height: 57rpx; margin-left: 20rpx;" src="/image/renshuchaxun.png"></image>
+        <text>我的好友</text>
+        <image style="width: 50rpx; height: 50rpx; position: absolute; right: 20rpx;" src="/image/arrow-right.png"></image>
+      </view>
+      <view class="menu-box-item" data-count="4" bind:tap="redHeart">
+        <image src="/image/yinfen_画板 1.png"></image>
+        <text>我的关注</text>
+        <image style="width: 50rpx; height: 50rpx; position: absolute; right: 20rpx;" src="/image/arrow-right.png"></image>
+      </view>
+      <view class="menu-box-item" bind:tap="Space">
+        <image src="/image/operation.png"></image>
+        <text>我的空间</text>
+        <image style="width: 50rpx; height: 50rpx; position: absolute; right: 20rpx;" src="/image/arrow-right.png"></image>
+      </view>
+    </view>
+
+    <view class="menu-img">
+      <image src="/image/设置.png" bind:tap="Setting"></image>
+    </view>
+    <!-- <view class="menu-list">
+      <view class="Icon">
+        <view class="item">
+          <image wx:if="{{img == false}}" src="/image/我的小.png" bind:tap="iconLogin"></image>
+          <image wx:if="{{img == true}}" src="{{pic}}" style="width: 130rpx; height: 130rpx; border-radius: 50%;"></image>
+        </view>
+      </view>
+      <view class="menu-item">
+        <view class="list1">
+          <view class="list1-bg" bind:tap="redHeart">红心歌曲</view>
+        </view>
+
+        <view class="list1">
+          <view class="list1-bg" bind:tap="Setting">系统设置</view>
+        </view>
+      </view>
+      <view class="menu-item">
+        <view class="list1">
+          <view class="list1-bg" bind:tap="Space">我的空间</view>
+        </view>
+
+        <view class="list1">
+          <view class="list1-bg">我的好友</view>
+        </view>
+      </view>
+    </view> -->
+  </view>
+</view>

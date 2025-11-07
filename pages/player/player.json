@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "videos": "/videos/index",
+    "listen_song" : "/listen_song/index",
+    "My-song" : "/Song/index",
+    "van-popup": "/miniprogram_npm/@vant/weapp/popup/index"
+  },
+  "navigationStyle": "custom"
+}

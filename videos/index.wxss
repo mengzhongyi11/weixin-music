@@ -1,0 +1,286 @@
+@import "/app.wxss";
+
+.video {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  /* border: 2rpx solid #00bcd4; */
+}
+
+/* wxss */
+/* 底部整体容器 */
+.comment {
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background: #f7f7f7;
+  box-sizing: border-box;
+}
+
+/* 未展开状态 */
+.comment {
+  height: 110rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+}
+
+.comment-bg {
+  flex: 1;
+  height: 70rpx;
+  background: #efefef;
+  border-radius: 35rpx;
+  display: flex;
+  align-items: center;
+  padding-left: 30rpx;
+}
+
+.comment-bg text {
+  font-size: 30rpx;
+  color: #999;
+}
+
+.comment-img {
+  width: 70rpx;
+  height: 70rpx;
+  margin-left: 20rpx;
+}
+
+/* 展开状态 */
+.comment.write {
+  height: auto;
+  /* 让容器随内容增高 */
+  max-height: 60vh;
+  /* 防止过高，可按需调整 */
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx;
+}
+
+.comment-expand {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.comment-input {
+  flex: 1;
+  width: 700rpx;
+  background: #efefef;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  font-size: 32rpx;
+  line-height: 1.4;
+  min-height: 120rpx;
+  /* 至少两行的空间 */
+  max-height: 50vh;
+  /* 超出后可滚动 */
+  box-sizing: border-box;
+}
+
+.comment-expand-image {
+  width: 70rpx;
+  height: 70rpx;
+  margin-left: 500rpx;
+}
+
+.close {
+  margin: 20rpx;
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.bg-head {
+  position: fixed;
+  width: 100%;
+  height: 130rpx;
+  z-index: 1001;
+}
+
+.show-mv_list {
+  position: fixed;
+  z-index: 1000;
+  height: 400rpx;
+  width: 400rpx;
+  top: 70%;
+  left: 3%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.show-mv_list.active {
+  height: 400rpx;
+  top: 70%;
+}
+
+.active {
+  height: 120rpx;
+  overflow: hidden;
+}
+
+.list-img {
+  position: fixed;
+  width: 60rpx;
+  height: 60rpx;
+  z-index: 1000;
+  bottom: 10%;
+  left: 60%;
+}
+
+.list-img.active {
+  animation: btnhide 0.5s linear forwards;
+}
+
+@keyframes btnhide {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+.list-box {
+  background-image: linear-gradient(135deg, #4dd0e1, #00acc1);
+  font-size: 32rpx;
+  height: 60rpx;
+  width: 120rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 40rpx;
+  color: #fff;
+}
+
+.list-iocn {
+  position: fixed;
+  width: 110rpx;
+  height: 600rpx;
+  top: 50%;
+  z-index: 1000;
+  left: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.list-iocn image {
+  width: 80rpx;
+  height: 80rpx;
+  margin-top: 100rpx;
+}
+
+/* ===== 评论弹窗 ===== */
+.bg-artist {
+  position: absolute;
+  margin-top: 60rpx;
+  margin-left: 20rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  width: 90%;
+  height: 50rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bg-line {
+  position: absolute;
+  border: 2rpx solid #ddd;
+  width: 100%;
+}
+
+.bg-text {
+  width: 100%;
+}
+
+.bg-pic {
+  border-radius: 50%;
+  width: 100rpx;
+  height: 100rpx;
+  margin-left: 70rpx;
+}
+
+.bg-name {
+  margin-left: 50rpx;
+  width: 200rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.418);
+}
+
+.bg-per {
+  width: 100%;
+  height: 100rpx;
+  margin-top: 50rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.bg-per-text {
+  width: 80%;
+  height: 50%;
+  margin-top: 10rpx;
+  margin-left: 80rpx;
+  align-items: center;
+}
+
+.bg-bt {
+  width: 130rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  font-size: 26rpx;
+}
+
+.second-commend-bt {
+  width: 70rpx;
+  height: 3rpx;
+  background-color: rgba(48, 48, 48, 0.568);
+  margin-top: 40rpx;
+  margin-left: 200rpx;
+}
+
+.second-commend-hand {
+  font-size: 24rpx;
+  margin-top: 25rpx;
+  margin-left: 5rpx;
+  color: rgba(48, 48, 48, 0.568);
+}
+
+.bg-second-text {
+  width: 80%;
+}
+
+.bg-second-per {
+  width: 100%;
+  height: 70rpx;
+  margin-top: 50rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.bg-second-pic {
+  border-radius: 50%;
+  width: 70rpx;
+  height: 70rpx;
+  margin-left: 70rpx;
+}
+
+.bg-second-name {
+  margin-left: 50rpx;
+  width: 150rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.418);
+}

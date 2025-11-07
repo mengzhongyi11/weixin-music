@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "van-popup": "/miniprogram_npm/@vant/weapp/popup/index",
+    "videos": "/videos/index",
+    "van-collapse": "/miniprogram_npm/@vant/weapp/collapse/index",
+    "van-collapse-item": "/miniprogram_npm/@vant/weapp/collapse-item/index",
+    "listen_song" : "/listen_song/index"
+  },
+  "navigationStyle": "custom"
+}

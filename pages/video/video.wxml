@@ -1,0 +1,132 @@
+<view class="mask">
+  <view style="display: flex; flex-direction: row;">
+    <image src="/image/返回.png" style="width: 60rpx; height: 60rpx; margin-top: 100rpx;" bind:tap="onReture"></image>
+    <view class="custom-font">云 上 乐</view>
+  </view>
+</view>
+<view class="bg">
+  <video src="{{data_url}}" autoplay="true" play-btn-position="center" object-fit="cover"></video>
+</view>
+<view class="box">
+  <view class="box-item {{currentTab==0?'active':''}}" bind:tap="handChangeIndex" data-current="0">简介</view>
+  <view class="box-item {{currentTab==1?'active':''}}" bind:tap="handChangeIndex" data-current="1">评论</view>
+</view>
+
+<scroll-view scroll-y="true" style="height: auto;">
+  <view class="swiper-bg" wx:if="{{currentTab==0}}">
+    <view class="swiper-bg-da">
+      <view class="swiper-bg-da-avatar">
+        <image src="{{data.data.artists[0].img1v1Url}}"></image>
+        <text>{{data.data.artists[0].name}}</text>
+        <view style="width: 200rpx; height: 70rpx; display: flex; flex-direction: row; box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, .15); border-radius: 50rpx; margin-top: 50rpx; margin-left: 160rpx;">
+          <image wx:if="{{show == false}}" style="width: 40rpx; height: 40rpx; margin-top: 15rpx;" src="/image/plus.png"></image>
+          <view wx:if="{{show == false}}" style="font-size: 30rpx; margin-left: 10rpx; margin-top: 15rpx;" bind:tap="handFocus">关注</view>
+          <view bind:tap="handChangeFocus" wx:if="{{show == true}}" style="font-size: 30rpx; margin-left: 60rpx; margin-top: 15rpx; color: cyan;">已关注</view>
+        </view>
+      </view>
+      <view class="swiper-bg-da-name ">{{data.data.name}}:</view>
+      <view class="swiper-bg-da-desc">{{data.data.desc}}</view>
+    </view>
+  </view>
+
+  <view wx:for="{{Commont}}" wx:key="index" style="display: flex; align-items: center; justify-content: center;">
+    <view class="bg-text">
+      <view class="bg-per">
+        <image class="bg-pic" src="{{item.pic}}"></image>
+        <view class="bg-name">{{item.nickname}}</view>
+      </view>
+      <view>
+        <view style="margin-left: 200rpx; display: flex; flex-direction: row;">
+          <view style="display: flex; font-size: 38rpx; width: 65%;">
+            <view style="display: block; white-space: normal; word-break: break-all;">{{item.comment}}</view>
+          </view>
+          <view style="position: relative; bottom: 0; margin-left: 10rpx;" bind:tap="handSecondCommont" data-idx="{{index}}">回复</view>
+        </view>
+
+        <view style="margin-top: 20rpx; display: flex; flex-direction: row;" wx:if="{{idx !== index}}" data-idx="{{index}}" bind:tap="handSecond">
+          <view class="second-commend-bt"></view>
+          <view class="second-commend-hand" wx:if="{{item.secondData.secondComments !== undefined}}"> 展开{{item.secondData.secondComments.length}}条回复</view>
+          <view style="margin-left: 150rpx;">
+            <text class="cuIcon-appreciatefill margin-lr-xs"></text> 20
+            <text class="cuIcon-messagefill margin-lr-xs"></text> 30
+          </view>
+        </view>
+
+        <scroll-view scroll-y="true" style="height: auto;" wx:if="{{idx === index && second == false}}">
+          <view wx:for="{{Commont[idx].secondData.secondComments}}" wx:for-item="comment" wx:for-index="cIndex" wx:key="index" style="display: flex; align-items: center; justify-content: center;">
+            <view class="bg-second-text">
+              <view class="bg-second-per">
+                <image class="bg-second-pic" src="{{item.pic}}"></image>
+                <view class="bg-second-name">{{item.nickname}}</view>
+              </view>
+              <view>
+                <view style="margin-left: 200rpx; display: flex; flex-direction: row;">
+                  <view style="display: flex; font-size: 34rpx; width: 65%;">
+                    <view style="display: block; white-space: normal; word-break: break-all;">{{comment}}</view>
+                  </view>
+                </view>
+
+                <view style="margin-top: 20rpx; display: flex; flex-direction: row;">
+                  <view class="second-commend-hand" bind:tap="handChangeSecond" wx:if="{{index + 1 ==  item.secondData.secondComments.length}}"> 收回</view>
+                  <view style="margin-left: 400rpx;">
+                    <text class="cuIcon-appreciatefill margin-lr-xs"></text> 20
+                  </view>
+                </view>
+
+              </view>
+            </view>
+          </view>
+
+          <view class="bg-text" wx:if="{{idx === index && comment == '1'}}">
+            <view class="bg-per">
+              <image class="bg-pic" src="{{pic}}"></image>
+              <view class="bg-name">{{nickname}}</view>
+              <button class="bg-bt" bind:tap="handChangeCommont">取消</button>
+              <button class="bg-bt" bind:tap="handAddSecondcommont">确定</button>
+            </view>
+            <view class="bg-per-text">
+              <view style="background-color: #f5f5f5; height: 200rpx;">
+                <input bindinput="getCommont"></input>
+              </view>
+            </view>
+          </view>
+
+          <view style="margin-top: 100rpx; margin-left: 300rpx; font-size: 32rpx;" bind:tap="handSecondCommonts" wx:if="{{comment == '0' && idx == index}}">+ 添加评论</view>
+        </scroll-view>
+
+        <view>
+          <view class="bg-text" wx:if="{{idx == index && second == '1'}}">
+            <view class="bg-per">
+              <image class="bg-pic" src="{{pic}}"></image>
+              <view class="bg-name">{{nickname}}</view>
+              <button class="bg-bt" bind:tap="handChangeSecondCommont">取消</button>
+              <button class="bg-bt" bind:tap="handAddSecondcommont">确定</button>
+            </view>
+            <view class="bg-per-text">
+              <view style="background-color: #f5f5f5; height: 200rpx;">
+                <input bindinput="getCommont"></input>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <view class="bg-text" wx:if="{{commont == '1'}}">
+    <view class="bg-per">
+      <image class="bg-pic" src="{{pic}}"></image>
+      <view class="bg-name">{{nickname}}</view>
+      <button class="bg-bt" bind:tap="handChangeCommont">取消</button>
+      <button class="bg-bt" bind:tap="handAddcommont">确定</button>
+    </view>
+    <view class="bg-per-text">
+      <view style="background-color: #f5f5f5; height: 200rpx;">
+        <input bindinput="getCommont"></input>
+      </view>
+    </view>
+  </view>
+
+  <view style="margin-top: 100rpx; margin-left: 300rpx; font-size: 36rpx;" bind:tap="handCommont" wx:if="{{commont == '0'}}">+ 添加评论</view>
+</scroll-view>

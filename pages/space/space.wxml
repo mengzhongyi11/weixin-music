@@ -1,0 +1,153 @@
+<view class="head-bg">
+  <image src="/image/返回.png" style="position: absolute; width:60rpx;height:60rpx;margin-left:20rpx;" bind:tap="onReture" />
+</view>
+
+
+<view class="img1">
+  <image src="{{show ? pic : 'https://tse4-mm.cn.bing.net/th/id/OIP-C.gOg-mq46929aXyKWrwUwmgHaLG?w=204&h=306&c=7&r=0&o=5&dpr=1.3&pid=1.7'}}" mode="aspectFill" />
+</view>
+
+<view class="mask1"></view>
+
+<view class="container1">
+  <view class="name">姓名: {{nickname}}</view>
+  <view class="text">生日：{{day}}</view>
+  <view class="slogan">{{sign}}</view>
+</view>
+
+<view class="img-my">
+  <image src="{{show ? pic : 'https://tse4-mm.cn.bing.net/th/id/OIP-C.gOg-mq46929aXyKWrwUwmgHaLG?w=204&h=306&c=7&r=0&o=5&dpr=1.3&pid=1.7'}}" mode="aspectFill" />
+</view>
+
+<view class="sort">
+  <view class="bg1 {{currentTab==0?'active':''}}" bind:tap="handChangeIndex" data-current="0">
+    <view class="list-bg1">发布</view>
+  </view>
+  <view class="bg1 {{currentTab==1?'active':''}}" bind:tap="handChangeIndex" data-current="1">
+    <view class="list-bg1">动态</view>
+  </view>
+</view>
+
+<view class="content {{showvideos?'active':''}}" hidden="{{currentTab!=0}}">
+  <scroll-view scroll-y style="height:100%;">
+    <view style="display:flex; justify-content: space-between;">
+      <view class="swiper-left">
+        <block wx:for="{{list}}" wx:key="index">
+          <view wx:if="{{index%2==0}}" class="content-item" bind:tap="changeImg" data-index="{{index}}">
+            <image src="{{item.data.cover}}" class="content-item-img" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}" />
+            <view class="content-item-box">
+              <view class="content-item-title">{{item.data.name}}</view>
+              <view class="content-item-name">
+                <view style="display:flex;align-items:center;">
+                  <image src="{{item.data.artists[0].img1v1Url || item.data.img}}" mode="aspectFill" class="content-item-avatar" />
+                  <text>{{item.data.artistName}}</text>
+                </view>
+                <text class="content-item-heart">{{item.data.playCount}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view class="swiper-left">
+        <block wx:for="{{list}}" wx:key="index">
+          <view wx:if="{{index%2==1}}" class="content-item" bind:tap="changeImg" data-index="{{index}}">
+            <image src="{{item.data.cover}}" class="content-item-img" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}" />
+            <view class="content-item-box">
+              <view class="content-item-title">{{item.data.name}}</view>
+              <view class="content-item-name">
+                <view style="display:flex;align-items:center;">
+                  <image src="{{item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar" />
+                  <text>{{item.data.artistName}}</text>
+                </view>
+                <text class="content-item-heart">{{item.data.playCount}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view class="issue" style="width: 100%;" wx:if="{{addShow}}">
+          <image src="/image/add.png" bind:tap="publish" />
+        </view>
+      </view>
+    </view>
+    <view class="issue" wx:if="{{!addShow}}">
+      <image src="/image/add.png" bind:tap="publish" />
+    </view>
+  </scroll-view>
+</view>
+
+<view class="focus-box" hidden="{{currentTab!=1}}">
+  <scroll-view scroll-y="true" class="bg-list" refresher-enabled refresher-triggered="{{triggered}}" refresher-background="#f5f5f5" bindrefresherrefresh="onRefresh">
+    <view wx:for="{{List}}" wx:key="index" class="bg-list-item">
+      <view class="bg-list-item-head">
+        <view style="width: 100rpx; height: 100rpx;">
+          <image class="bg-list-item-head-image" src="{{item.pic}}" mode="aspectFill"></image>
+        </view>
+        <view style="height: 100%; width: 350rpx; display: flex; flex-direction: column;">
+          <text>{{item.nickname}}</text>
+          <view style="letter-spacing: 4rpx; margin-top: 5rpx; margin-left: 30rpx; color: rgb(105, 105, 105);">{{item.time}}</view>
+        </view>
+        <view class="bg-end-imgs">
+          <image class="bg-end-img" src="/image/眼睛.png"></image>
+          <view class="bg-end-imgs-text">50</view>
+        </view>
+        <view class="type">
+          <image src="{{item.url}}"></image>
+          <view class="type-text">{{item.type}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.type == '视频'}}" class="bg-body">
+        <view style="width: 100%;">
+          <view class="strong"># {{item.strong}} #</view>
+          <view class="desc">{{item.desc}}</view>
+        </view>
+        <image class="bg-body-img" bind:tap="access" data-item="{{item}}" mode="aspectFill" src="{{item.item[0].cover}}"></image>
+      </view>
+
+      <view wx:if="{{item.type == '歌单'}}" style="margin-left: 100rpx; width: 85%; display: flex; flex-direction: row;">
+        <view class="left">
+          <view style="width: 100%;">
+            <view class="strong"># {{item.strong}} #</view>
+            <view class="desc">{{item.desc}}</view>
+            <view style="display: flex; align-items: center;">
+              <image style="width: 70rpx; height: 70rpx; border-radius: 50%;" src="{{item.item[0].data.avatarUrl || item.item[0].avatarUrl}}"></image>
+              <text style="margin-left: 10rpx;">{{item.item[0].data.nickname || item.item[0].nickname}}</text>
+            </view>
+            <view>{{item.item[0].data.name || item.item[0].name}}</view>
+          </view>
+        </view>
+        <view class="right">
+          <image class="bg-right-img" bind:tap="access" data-item="{{item}}" mode="aspectFill" src="{{item.item[0].data.coverImgUrl || item.item[0].coverImgUrl}}"></image>
+        </view>
+      </view>
+
+      <view wx:if="{{item.type == '歌曲'}}" class="bg-body" style="min-height: 200rpx;">
+        <view style="width: 100%;">
+          <view class="strong"># {{item.strong}} #</view>
+          <view class="desc">{{item.desc}}</view>
+        </view>
+        <view class="list-day" wx:for="{{item.item}}" wx:key="songIdx">
+          <image src="{{item.al.picUrl || item.picUrl || item.data.al.picUrl || item.data.picUrl}}"></image>
+          <view class="bg">
+            <text class="bg-song_name">{{item.name || item.data.name}}</text>
+            <text class="bg-author_name">{{item.data.artists[0].name || item.ar[0].name || item.data.ar[0].name}}</text>
+          </view>
+          <view class="icon">
+            <image src="/image/1_music73.png" bind:tap="access" data-item="{{item}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<view wx:if="{{showvideos}}" class="mask {{showvideos}}">
+  <videos id="myCard" bindmyevent="handleChildEvent" mv_list="{{list}}" list_url="{{list_url}}" ar="{{ar}}" currentItemIndex="{{currentItemIndex}}" desc="{{desc}}" show="{{show}}" currentTab="{{currentTab}}" />
+</view>
+
+<movable-area class="drag-area">
+  <movable-view direction="all" style="position: relative;" inertia out-of-bounds scale scale-min="0.5" scale-max="3" x="500" y="70">
+    <listen_song id="showSong" bind:eventList="showList" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song>
+  </movable-view>
+</movable-area>

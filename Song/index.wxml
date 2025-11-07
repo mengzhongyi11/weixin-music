@@ -1,0 +1,20 @@
+
+<view class="container {{songlist}}">
+  <scroll-view scroll-y="true" style="height: 100%;">
+    <view class="list-day" wx:for="{{list}}">
+      <image src="{{item.item.data.picUrl || item.item.data.al.picUrl || item.al.picUrl || item.picUrl || item.data.al.picUrl || item.data.picUrl}}"></image>
+      <view class="bg">
+        <text class="bg-song_name">{{item.item.data.name || item.name || item.data.name}}</text>
+        <text class="bg-author_name">{{item.item.data.ar[0].name || item.item.data.song.artists[0].name || item.data.song.artists[0].name || item.ar[0].name || item.song.artists[0].name || item.data.ar[0].name}}</text>
+      </view>
+      <view class="icon">
+         <image src="/image/1_music73.png" bind:tap="Inset" data-index="{{index}}"></image>
+         <image src="/image/分享 2.png" data-item="{{item}}" bind:tap="shareSong"></image>
+         <image wx:if="{{item.data.count == 0 || item.count == 0 }}" src="/image/1_music89.png" bind:tap="onHeart" data-index="{{index}}"></image>
+         <image wx:if="{{item.data.count == 1 || item.count == 1 }}" src="/image/follow-fill.png" bind:tap="onHeart" data-index="{{index}}"></image>
+         <image wx:if="{{count == 1}}" src="/image/follow-fill.png" bind:tap="onHeart" data-index="{{index}}"></image>
+         <image src="/image/删除.png" bind:tap="deleteData" data-index="{{index}}" wx:if="{{showDelete == true}}"></image>
+      </view>
+    </view>
+  </scroll-view>
+</view>

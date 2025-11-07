@@ -1,0 +1,209 @@
+@import "/app.wxss";
+.text-bg {
+  position: fixed;
+  z-index: 11;
+  top: 50%;
+  left: 10%;
+  height: 240rpx;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  font-size: 40rpx;
+  white-space: pre;
+}
+
+.center-box {
+  position: relative;
+  display: inline-block;   /* 让宽高随文字内容 */
+  font-family: 'MyFont3';
+  letter-spacing: 5rpx;
+}
+
+.text-container-text {
+  line-height: 100rpx;
+}
+
+.gray { color: #fff; }
+.red  { color: #ff2d55; }
+
+.clip-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  height: 100%;
+  transition: width .37s linear;
+}
+
+.mask-bg1 {
+  position: fixed;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.nameBox {
+  position: fixed;
+  z-index: 10;
+  bottom: 22%;
+  height: 240rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.bg {
+  height: 100%;
+  min-width: 300rpx;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.bg text {
+  margin-left: 120rpx;
+  margin-top: 50rpx;
+  font-size: 33rpx;
+}
+
+.bg1 {
+  height: 100%;
+  min-width: 100rpx;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.bg-image {
+  margin-left: 200rpx;
+  margin-top: 30rpx;
+  width: 70rpx;
+  height: 70rpx;
+}
+
+@keyframes Rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.progress {
+  position: fixed;
+  z-index: 10;
+  bottom: 20%;
+  left: 90rpx;
+  width: 530rpx;
+  height: 5rpx;
+}
+
+.reture {
+  position: fixed;
+  width: 60rpx;
+  height: 60rpx;
+  top: 6%;
+  left: 8%;
+  z-index: 100;
+}
+
+
+.progress-time {
+  height: 40rpx;
+  width: 200rpx;
+  position: fixed;
+  z-index: 100;
+  bottom: 16%;
+  right: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-time text {
+  color: #fff;
+  font-size: 25rpx;
+}
+
+.container1 {
+  position: fixed;
+  z-index: 2;
+  top: 15%;
+  left: 14%;
+  width: 550rpx;
+  height: 550rpx;
+  border-radius: 50%;
+}
+
+.container-image1 {
+  position: fixed;
+  z-index: 3;
+  top: 15%;
+  left: 14%;
+  width: 550rpx;
+  height: 550rpx;
+  border-radius: 50%;
+}
+
+.container-head1 {
+  position: fixed;
+  z-index: 3;
+  width: 100%;
+  height: 300rpx;
+  bottom: 3%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.container-head1 image {
+  width: 60rpx;
+  height: 60rpx;
+  margin-left: 75rpx;
+}
+
+.container-end {
+  position: fixed;
+  z-index: 3;
+  width: 100%;
+  height: 70rpx;
+  top: 80%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.container-end image {
+  width: 70rpx;
+  height: 70rpx;
+  margin-left: 90rpx;
+}
+
+.drag-area {
+  top: 15%;
+  position: fixed;
+  width: 115%;
+  left: -7.8%;
+  height: 80%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.drag-area movable-view {
+  pointer-events: auto;
+  width: 130rpx;
+  height: 130rpx;
+}

@@ -1,0 +1,321 @@
+/* .song-box {
+  width: 100%;
+  height: 140rpx;
+}
+
+.custom-font {
+  font-family: 'MyFont';
+  margin-top: 80rpx;
+  margin-left: 29%;
+  font-size: 50rpx;
+  color: #0081ff;
+  text-shadow: 3px 3px 4px rgba(204, 69, 59, 0.2);
+}
+
+.bg-head {
+  width: 100%;
+  height: 168rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, .15);
+  position: fixed;
+  top: 0;
+  z-index: 10000;
+  background-image: linear-gradient(170deg, #90caf9, #e0f7fa 60%, #ffffff);
+}
+
+.song-bg {
+   width: 100%;
+   display: flex;
+   flex-direction: row;
+   margin-top: 20rpx;
+}
+
+.song-bg image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-left: 30rpx;
+}
+
+.text {
+  margin-left: 10rpx;
+  margin-top: 5rpx;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: #fff;
+  text-decoration: underline;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.description {
+  height: 240rpx;
+  width: 100%;
+}
+
+.descriptions {
+  height: 240rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.descriptions text {
+  color: #fff;
+  font-family: 'MyFont1';
+  font-size: 43rpx; 
+  text-shadow: 3px 3px 4px rgba(204, 69, 59, 0.2);
+}
+
+.container {
+  width: 90%;
+  height: 78.5%;
+  position: fixed;
+  top: 20%;
+  left: 5%;
+  background-color: rgba(0, 0, 0, 0.527);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+  border-radius: 20rpx;
+
+}
+
+.container-list {
+  position: fixed;
+  width: 80%;
+  height: 1200rpx;
+  bottom: 2%;
+}
+
+.list-day {
+  position: relative;
+  z-index: 10;
+  height: 125rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  margin-top: 5rpx;
+  box-shadow: 0 4rpx 5rpx rgba(0, 0, 0, .15);
+  color: #fff;
+}
+
+.list-day image{
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 13rpx;
+}
+
+.bg {
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  width: 45%;
+}
+
+.bg-song_name {
+  margin-top: 7rpx;
+  font-size: 37rpx;
+  font-weight: bold;
+}
+
+.bg-author_name {
+  margin-top: 15rpx;
+  font-weight: bold;
+}
+
+.bg-song_name, .bg-author_name {
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  width: 100%; 
+}
+
+.icon {
+  width: 35%;
+  height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+}
+
+.icon image {
+  width:55rpx;
+  margin-left: 30rpx;
+  height: 55rpx;
+} */
+
+@import "/app.wxss";
+
+.box {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  /* 关键：占满整个可视窗口 */
+  background-color: #ffffff;
+  border: 2rpx solid #ffffff;
+}
+
+.container-text {
+  width: 100%;
+  height: 640rpx;
+}
+
+.mask-box {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 10;
+}
+
+.ar {
+  width: 100%;
+  height: 250rpx;
+  position: absolute;
+  z-index: 50;
+  top: 210rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.playname  {
+  width: 80%;
+  height: 90rpx;
+  position: absolute;
+  z-index: 50;
+  top: 135rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 40rpx;
+  left: 75rpx;
+}
+
+.ar image {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+}
+
+.imgs {
+  position: absolute;
+  z-index: 50;
+  width: 100%;
+  height: 130rpx;
+  top: 240rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  column-gap: 120rpx;
+}
+
+.imgs image {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.container-day {
+  top: 5%;
+  position: absolute;
+  left: 42%;
+  height: 100rpx;
+  width: 500rpx;
+  letter-spacing: 20rpx;
+  font-size: 45rpx;
+  font-weight: bold;
+  color: #ffffff;
+  z-index: 20;
+}
+
+
+.bg {
+  position: absolute;
+  bottom: 20rpx;
+  z-index: 10;
+  width: 100%;
+  height: 1000rpx;
+  border-top-left-radius: 40rpx;
+  border-top-right-radius: 40rpx;
+  background-color: #ffffff;
+}
+
+.bg-text {
+  position: absolute;
+  width: 270rpx;
+  height: 220rpx;
+  left: 300rpx;
+  z-index: 2;
+  top: 10rpx;
+  color: #ffffff;
+  line-height: 70rpx;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  font-weight: bold;
+}
+
+.drag-area {
+  top: 15%;
+  position: fixed;
+  width: 115%;
+  left: -7.8%;
+  height: 80%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.drag-area movable-view {
+  pointer-events: auto;
+  width: 130rpx;
+  height: 130rpx;
+}
+
+.container1-head {
+  width: 100%;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+}
+
+.container1-head text {
+  font-size: 35rpx;
+  margin-left: 30rpx;
+}
+
+.container1-head image {
+  width: 50rpx;
+  height: 50rpx;
+  margin-left: 40rpx;
+}
+
+.container2-head {
+  width: 100%;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.container2-head image {
+  margin-left: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.container1 {
+  height: 740rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top: 2rpx solid #dbdbdb;
+}

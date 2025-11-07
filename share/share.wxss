@@ -1,0 +1,40 @@
+.mask-share {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: 1999;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.container-share {
+  position: fixed;
+  top: 20%;
+  left: 3%;
+  width: 700rpx;
+  height: 1000rpx;
+  background-color: #ffffff;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20rpx;
+}
+
+.share-input {
+  margin-left: 30rpx;
+  width: 90%;
+  height: 250rpx;
+  margin-top: 60rpx;
+}
+
+.ar-share {
+  position: absolute;
+  width: 100%;
+  height: 100rpx;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

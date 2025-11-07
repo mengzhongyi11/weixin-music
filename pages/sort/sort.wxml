@@ -1,0 +1,102 @@
+<!-- 
+<view class="content" hidden="{{currentTab==1}}">
+  <view class="content-left">
+    <block wx:for="{{songList}}" wx:key="list">
+      <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==0}}"></template>
+    </block>
+  </view>
+  <view class="content-right">
+    <block wx:for="{{songList}}" wx:key="list">
+      <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==1}}"></template>
+    </block>
+  </view>
+</view>
+
+<view class="BOX-player" hidden="{{currentTab==0}}">
+  <view class="player-list" wx:for="{{playList}}">
+    <view class="player-song">
+      <view class="player">
+        <image src="{{item.picUrl}}" mode="aspectFill"></image>
+        <view>{{item.name}}</view>
+        <view>{{item.alias[0]}}</view>
+        <image src="/image/favorite.png" style="width: 60rpx; height: 60rpx; position: absolute; left: 83%;"></image>
+      </view>
+      <scroll-view scroll-x="true" style="width: 100%; margin-top: 10rpx; white-space: nowrap;">
+        <view class="song-list" wx:for="{{playerSong[index].songs}}" wx:key="*this">
+          <view class="flex" bind:tap="toSong" data-item="{{item}}">
+            <image src="{{item.al.picUrl}}" mode="aspectFill"></image>
+            <text>{{item.al.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+
+<listen_song id="showSong" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song> -->
+
+
+<view class="box-head">
+  <image src="/image/返回.png" style="width:50rpx;height:50rpx;margin-left:30rpx;margin-top: 110rpx;" bind:tap="onReture" />
+  <view style="margin-top: 110rpx; margin-left: 250rpx; font-size: 44rpx; font-weight: bold;">歌 单</view>
+</view>
+
+<view class="mood">
+  <view style="margin-left: 40rpx; width: 80rpx; height: 80rpx; border-radius: 50%; background-color: rgba(0, 119, 255, 0.8); display: flex; align-items: center; justify-content: center;">
+    <image src="/image/leaderboard-filled.png"></image>
+  </view>
+  <text>人气排行榜</text>
+  <view class="list-player">
+    <view wx:for="{{newplaylists}}" wx:if="{{index < 3}}">
+      <image style="width: 70rpx; height: 70rpx; border-radius: 50%; margin-left: 10rpx;" src="{{item.coverImgUrl}}"></image>
+    </view>
+    <image style="width: 50rpx; height: 50rpx; margin-left: 20rpx;" src="/image/arrow-right.png" bind:tap="Change"></image>
+  </view>
+</view>
+
+<view class="content" wx:if="{{bg === false}}">
+  <view class="content-left">
+    <block wx:for="{{songList}}" wx:key="list">
+      <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==0}}"></template>
+    </block>
+  </view>
+  <view class="content-right">
+    <block wx:for="{{songList}}" wx:key="list">
+      <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==1}}"></template>
+    </block>
+  </view>
+</view>
+
+<view class="content" wx:if="{{bg === true}}">
+  <view class="content-left">
+    <block wx:for="{{newplaylists}}" wx:key="list">
+      <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==0}}"></template>
+    </block>
+  </view>
+  <view class="content-right">
+    <block wx:for="{{newplaylists}}" wx:key="list">
+      <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==1}}"></template>
+    </block>
+  </view>
+</view>
+
+<template name="item-data">
+  <view class="content-item">
+    <image src="{{coverImgUrl}}" class="content-item-img" mode="widthFix" data-index="{{index}}" bind:tap="getSonglist"></image>
+    <view class="content-item-box">
+      <view class="content-item-title">{{name}}</view>
+      <view class="content-item-name">
+        <view style="display: flex; flex-direction: row;">
+          <image src="{{subscribers[0].avatarUrl}}" mode="aspectFill" class="content-item-avatar"></image>
+          <view>{{subscribers[0].nickname}}</view>
+        </view>
+        <view class="content-item-heart">{{trackCount}}</view>
+      </view>
+      <view style="display: flex; flex-direction: row;">
+        <view wx:for="{{tags}}">
+          <view class="content-item-heart">{{item}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

@@ -1,0 +1,82 @@
+<view class="container">
+  <view class="container-icon">
+    <image src="/image/我的小.png"></image>
+  </view>
+</view>
+
+<image src="/image/返回.png" style="position: fixed; width:60rpx;height:60rpx;left:20rpx;top: 130rpx;" bind:tap="onReture" />
+
+<view class="container-login">
+  <view class="login">
+    <text style="margin-left: 230rpx;" class="text" bind:tap="Log">登录</text>
+    <view class="line" wx:if="{{index == 0}}" style="margin-left: 210rpx;"></view>
+  </view>
+  <view class="regiter">
+    <text style="margin-left: 60rpx;" class="text" bind:tap="Reg">注册</text>
+    <view class="line" wx:if="{{index == 1}}" style="margin-left: 45rpx;"></view>
+  </view>
+</view>
+
+<view class="container-input" wx:if="{{index == 0}}">
+  <view class="input" style="margin-top: 50rpx;">
+    <image src="/image/nickname.png"></image>
+    <text>账号：</text>
+    <view class="box">
+      <input placeholder="请输入内容" bindinput="accoutLogin"></input>
+    </view>
+  </view>
+  <view class="text-line"></view>
+  <view class="input" style="margin-top: 50rpx;">
+    <image src="/image/验证码.png"></image>
+    <text>密码：</text>
+    <view class="box">
+      <input password="true" placeholder="请输入内容" bindinput="passwordLogin"></input>
+    </view>
+  </view>
+  <view class="text-line"></view>
+  <view class="Get" bind:tap="getPassword">
+     <text style="text-decoration: underline;">忘记密码？</text>
+  </view>
+</view>
+
+
+<view class="container-input" wx:if="{{index == 1}}">
+  <view class="input" style="margin-top: 50rpx;">
+    <image src="/image/nickname.png"></image>
+    <text>账号：</text>
+    <view class="box">
+      <input placeholder="请输入内容" bindinput="accoutRegiter"></input>
+    </view>
+  </view>
+  <view class="text-line"></view>
+  <view class="input" style="margin-top: 50rpx;">
+    <image src="/image/验证码.png"></image>
+    <text>密码：</text>
+    <view class="box">
+      <input password="true" placeholder="请输入内容" bindinput="passwordRegiter"></input>
+    </view>
+  </view>
+  <view class="text-line"></view>
+  <view class="input" style="margin-top: 50rpx;">
+    <image src="/image/手机.png"></image>
+    <text>手机号：</text>
+    <view class="box">
+      <input placeholder="请输入内容" bindinput="phoneRegiter"></input>
+    </view>
+  </view>
+  <view class="text-line"></view>
+</view>
+
+
+<view class="container-but" wx:if="{{index == 0}}" bind:tap="Login">
+  <text>登 录</text>
+</view>
+
+<view class="container-but" style="margin-top: 120rpx;" wx:if="{{index == 1}}" bind:tap="Regiter">
+  <text>注 册</text>
+</view>
+
+
+<!-- <view class="container-but" style="margin-top: 250rpx;" bind:tap="Login_wei">
+  <text>一 键 登 录</text>
+</view>  -->

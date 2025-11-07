@@ -1,0 +1,221 @@
+page {
+  background-color: #f0f4f8;
+}
+
+.bg {
+  width: 100%;
+  margin-top: 20rpx;
+  height: 450rpx;
+}
+
+.bg video {
+  width: 100%;
+  height: 100%;
+}
+
+.custom-font {
+  font-family: 'MyFont';
+  margin-top: 80rpx;
+  margin-left: 29%;
+  font-size: 50rpx;
+  color: #0081ff;
+  text-shadow: 3px 3px 4px rgba(204, 69, 59, 0.2);
+}
+
+.mask {
+  width: 100%;
+  height: 168rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, .15);
+  background-image: linear-gradient(170deg, #90caf9, #e0f7fa 60%, #ffffff);
+}
+
+.box {
+  margin-top: 5rpx;
+  width: 100%;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+.box-item {
+  width: 50%;
+  font-size: 30rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+}
+
+.box-item.active {
+  transform: scale(1.3);
+  border-top-right-radius: 15rpx;
+  border-top-left-radius: 15rpx;
+}
+
+.swiper-bg {
+  width: 100%; 
+  height: 300rpx;
+}
+
+.swiper-bg-da {
+  width: 100%;
+  background-color: #ffffff;
+  height: 300rpx;
+  border-radius: 15rpx;
+}
+
+.swiper-bg-da-name {
+  font-size: 38rpx;
+  font-weight: bold;
+  margin-top: 50rpx;
+  margin-left: 50rpx;
+}
+
+.swiper-bg-da-avatar {
+  width: 100%;
+  height: 70rpx;
+  display: flex;
+  flex-direction: row;
+}
+
+.swiper-bg-da-avatar image {
+  margin-left: 50rpx;
+  margin-top: 30rpx;
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+}
+
+.swiper-bg-da-avatar text {
+  font-size: 35rpx;
+  margin-left: 40rpx;
+  margin-top: 40rpx;
+}
+
+.swiper-bg-da-desc {
+  margin-top: 30rpx;
+  font-size: 30rpx;
+  margin-left: 50rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 150rpx;
+}
+
+
+.bg-artist {
+  position: absolute;
+  margin-top: 60rpx;
+  margin-left: 20rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  width: 90%;
+  height: 50rpx;
+  white-space: nowrap;
+  /* 防止换行 */
+  overflow: hidden;
+  /* 隐藏超出部分 */
+  text-overflow: ellipsis;
+  /* 显示省略号 */
+}
+
+.bg-line {
+  position: absolute;
+  border: 2rpx solid #ddd;
+  width: 100%;
+}
+
+.bg-text {
+  width: 100%;
+  height: 350rpx;
+}
+
+.bg-pic {
+  border-radius: 50%;
+  border: 2rpx solid #00bcd4;
+  width: 100rpx;
+  height: 100rpx;
+  margin-left: 70rpx;
+}
+
+.bg-name {
+  margin-left: 50rpx;
+  width: 200rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+}
+
+.bg-per {
+  width: 100%;
+  height: 100rpx;
+  margin-top: 50rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.bg-per-text {
+  width: 100%;
+  height: 200rpx;
+}
+
+.bg-per-text {
+  width: 80%;
+  height: 50%;
+  margin-top: 10rpx;
+  margin-left: 80rpx;
+  align-items: center;
+}
+
+.bg-bt {
+  width: 130rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  font-size: 26rpx;
+}
+
+.second-commend-bt {
+  width: 70rpx;
+  height: 3rpx;
+  background-color: rgba(48, 48, 48, 0.568);
+  margin-top: 40rpx;
+  margin-left: 200rpx;
+}
+
+.second-commend-hand {
+  font-size: 24rpx;
+  margin-top: 25rpx;
+  margin-left: 5rpx;
+  color: rgba(48, 48, 48, 0.568);
+}
+
+
+.bg-second-text {
+  width: 80%;
+}
+
+.bg-second-per {
+  width: 100%;
+  height: 70rpx;
+  margin-top: 50rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.bg-second-pic {
+  border-radius: 50%;
+  width: 70rpx;
+  height: 70rpx;
+  margin-left: 70rpx;
+}
+
+.bg-second-name {
+  margin-left: 50rpx;
+  width: 150rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  color: rgba(0, 0, 0, 0.418);
+}

@@ -1,0 +1,60 @@
+<view style="background-image: url('{{data.al.picUrl || data.picUrl}}'); position: fixed; width: 100%; height: 100%; background-repeat: no-repeat; background-size: cover;"></view>
+
+<view class="mask-bg1"></view>
+
+<view class="container1"></view>
+
+<image src="{{data.al.picUrl || data.picUrl}}" style="animation: Rotate 15s linear infinite;" class="container-image1"></image>
+
+<swiper class="text-bg" vertical="true" display-multiple-items="2" current="{{index}}">
+  <swiper-item class="text-container" wx:for="{{lyricArray}}" wx:key="index">
+    <view class="center-box">
+      <text class="text-container-text gray">{{item.text}}</text>
+      <view wx:if="{{index === activeLine}}" class="clip-box" style="width:{{percent}}%">
+        <text class="text-container-text red">{{item.text}}</text>
+      </view>
+    </view>
+  </swiper-item>
+</swiper>
+
+
+<view class="nameBox">
+  <view class="bg">
+    <text style="font-size: 45rpx; font-weight: bold;">{{data.name}}</text>
+    <text>{{data.ar[0].name || data.song.artists[0].name}}</text>
+  </view>
+</view>
+
+<!-- <view class="progress"  bind:tap="onTap">
+  <view class="progressChange" style="width: {{progress}}%;"></view>
+</view> -->
+
+
+<slider class="progress" value="{{currentTime}}" min="0" max="{{Duration}}" bindchange="onSliderChange" activeColor="#4f6ef5" backgroundColor="#ffffff" block-size="5" block-color="#4f6ef5" />
+
+
+<view class="progress-time">
+  <text>{{currentTimes}} / {{duration}}</text>
+</view>
+
+<view class="container-head1">
+  <image style="height: 80rpx; width: 80rpx;" wx:if="{{data.data.count == 0 || data.count == 0 }}" src="/image/1_music89.png" bind:tap="onHeart" data-index="{{index}}"></image>
+  <image wx:if="{{data.data.count == 1 || data.count == 1 }}" src="/image/follow-fill.png" bind:tap="onHeart" data-index="{{index}}"></image>
+  <image wx:if="{{NOlogin == true && data.data.count == undefined || data.count == undefined }}" src="/image/1_music89.png" bind:tap="onNOlogin"></image>
+  <image src="/image/previous-1.png" bind:tap="handPrevious"></image>
+  <image wx:if="{{show === 0}}" src="/image/play.png" bind:tap="handPlay"></image>
+  <image wx:if="{{show === 1}}" src="/image/pause.png" bind:tap="handPause"></image>
+  <image src="/image/next-1.png" bind:tap="handNext"></image>
+  <image src="/image/1_music85.png" wx:if="{{cycle == 0}}" bind:tap="handCycle"></image>
+  <image src="/image/2_music85.png" wx:if="{{cycle == 1}}" bind:tap="handCloseCycle"></image>
+</view>
+
+
+<movable-area class="drag-area" hidden="{{hide}}">
+  <movable-view direction="all" style="position: relative;" inertia out-of-bounds scale scale-min="0.5" scale-max="3" x="500" y="70">
+    <listen_song id="showSong" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song>
+  </movable-view>
+</movable-area>
+
+
+<image bind:tap="handReture" src="/image/返回_song.png" class="reture"></image>

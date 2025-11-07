@@ -1,0 +1,146 @@
+<view class="page">
+  <image src="/image/返回.png" style="position: absolute; width:60rpx;height:60rpx;left:20rpx;top: 130rpx;" bind:tap="onReture" />
+  <view class="btn_pu {{idx=='0'?'color':''}}" data-index="0" bind:tap="choose" style="right: 320rpx;">歌曲</view>
+  <view class="btn_pu {{idx=='1'?'color':''}}" data-index="1" bind:tap="choose" style="right: 180rpx;">歌单</view>
+  <view class="btn_pu {{idx=='2'?'color':''}}" data-index="2" bind:tap="choose" style="right: 40rpx;">视频</view>
+  <view class="title">
+    <input placeholder="请输入标题" bindinput="onChange" />
+  </view>
+  <view class="body">
+    <textarea placeholder="详细描述作品的情况，请尽情发挥你的想象吧~~" auto-height show-confirm-bar="{{false}}" maxlength="200" fixed bindinput="textarea"></textarea>
+    <view class="textarea-end-box">
+      <text>输入的字数不要大于200字</text>
+    </view>
+
+    <view style="width: 100%; min-height: 210rpx; display: flex; flex-direction: row; align-items: center;  white-space: pre-wrap; flex-wrap: wrap;">
+      <view style="margin-left: 30rpx;">
+        <view class="file" wx:if="{{item.file=='空'}}" wx:for="{{fileData}}" bind:tap="afterRead">
+          <image src="/image/camera-fill.png" style="width: 50rpx; height: 50rpx;"></image>
+        </view>
+      </view>
+      <image wx:for="{{fileData}}" wx:if="{{item.file == undefined}}" src="{{item.data.al.picUrl || item.data.picUrl || item.data.coverImgUrl || item.cover}}" mode="aspectFill" style="margin-top: 20rpx; margin-left: 30rpx; border-radius: 15rpx; width: 150rpx; height: 150rpx;"></image>
+    </view>
+    <view wx:for="{{fileData}}" wx:if="{{item.file == undefined && idx=='1'}}" class="body_play">
+      <view class="body_play_ar">
+        <image src="{{item.data.avatarUrl}}"></image>
+        <text style="margin-left: 10rpx;">{{item.data.nickname}}</text>
+      </view>
+      <view style="margin-left: 10rpx; font-size: 30rpx;">
+        {{item.data.name}}
+      </view>
+    </view>
+
+    <view wx:for="{{fileData}}" wx:if="{{item.file == undefined && idx=='2'}}" class="body_play">
+      <view class="body_play_ar">
+        <text style="margin-left: 10rpx; font-weight: bold;">{{item.name}}</text>
+      </view>
+      <view style="margin-left: 10rpx; font-size: 30rpx;">
+        {{item.desc}}
+      </view>
+    </view>
+    
+    <view class="bg-third">
+      <image style="margin-left: 20rpx; width: 80rpx; height: 80rpx; border-radius: 50%;" mode="aspectFill" src="{{pic}}"></image>
+      <view style="margin-left: 20rpx;">
+        <view>{{nickname}}</view>
+      </view>
+    </view>
+
+    <view class="bg-btn" bind:tap="Ensure">确认并发布</view>
+  </view>
+</view>
+
+<van-popup show="{{ showList }}" round close-icon="close" position="bottom" custom-style="height: 70%" bind:close="onClose">
+  <view class="container1-head">
+    <image src="/image/close.png" style="margin-left: 650rpx;" bind:tap="closeList"></image>
+  </view>
+  <view style="width: 100%; min-height: 800rpx;" wx:if="{{idx=='0'}}">
+    <view class="song_item" wx:for="{{songlist}}">
+      <image class="song_item-img" src="{{item.item.data.picUrl || item.item.data.al.picUrl || item.al.picUrl || item.picUrl || item.data.al.picUrl || item.data.picUrl}}"></image>
+      <view class="bg">
+        <text class="bg-song_name">{{item.item.data.name || item.name || item.data.name}}</text>
+        <text class="bg-author_name">{{item.item.data.ar[0].name || item.item.data.song.artists[0].name || item.data.song.artists[0].name || item.ar[0].name || item.song.artists[0].name || item.data.ar[0].name}}</text>
+      </view>
+      <image class="song_item_add" src="/image/add-circle.png" wx:if="{{!addMap[index]}}" bind:tap="add" data-index="{{index}}"></image>
+      <image class="song_item_add" src="/image/minus-circle.png" wx:if="{{addMap[index]}}" bind:tap="delete" data-index="{{index}}"></image>
+    </view>
+  </view>
+
+  <view style="width: 100%; min-height: 800rpx;" wx:if="{{idx=='1'}}">
+    <view class="content">
+      <view class="content-left">
+        <block wx:for="{{playlist}}" wx:key="list">
+          <template is='item-data' data="{{...item, index: index, addMap}}" wx:if="{{index % 2==0}}"></template>
+        </block>
+      </view>
+      <view class="content-right">
+        <block wx:for="{{playlist}}" wx:key="list">
+          <template is='item-data' data="{{...item, index: index, addMap}}" wx:if="{{index % 2==1}}"></template>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view style="width: 100%; min-height: 800rpx;" wx:if="{{idx=='2'}}">
+    <view style="height: 100%; width: 100%; display: flex; flex-direction: row;">
+      <view class="swiper-left">
+        <view wx:for="{{videoList}}" wx:key="index" wx:if="{{index % 2 == 0}}">
+          <view class="content-item1" data-index="{{index}}" bind:tap="changeImg">
+            <image src="{{item.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}"></image>
+            <view class="content-item-box1">
+              <view class="content-item-title1">{{item.name}}</view>
+              <view class="content-item-name1">
+                <view style="display: flex; flex-direction: row;">
+                  <view>{{item.artistName}}</view>
+                </view>
+                <image class="song_item_add" style="margin-left: 15rpx;" src="/image/add-circle.png" wx:if="{{!addMap[index]}}" bind:tap="add" data-index="{{index}}"></image>
+                <image class="song_item_add" style="margin-left: 15rpx;" src="/image/minus-circle.png" wx:if="{{addMap[index]}}" bind:tap="delete" data-index="{{index}}"></image>
+                <view class="content-item-heart1">{{item.playCount}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="swiper-left">
+        <view wx:for="{{videoList}}" wx:key="index" wx:if="{{index % 2 == 1}}">
+          <view class="content-item1" data-index="{{index}}" bind:tap="changeImg">
+            <image src="{{item.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}"></image>
+            <view class="content-item-box1">
+              <view class="content-item-title1">{{item.name}}</view>
+              <view class="content-item-name1">
+                <view style="display: flex; flex-direction: row;">
+                  <view>{{item.artistName}}</view>
+                </view>
+                <image class="song_item_add" style="margin-left: 15rpx;" src="/image/add-circle.png" wx:if="{{!addMap[index]}}" bind:tap="add" data-index="{{index}}"></image>
+                <image class="song_item_add" style="margin-left: 15rpx;" src="/image/minus-circle.png" wx:if="{{addMap[index]}}" bind:tap="delete" data-index="{{index}}"></image>
+                <view class="content-item-heart1">{{item.playCount}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</van-popup>
+
+<template name="item-data">
+  <view class="content-item">
+    <image src="{{data.coverImgUrl}}" class="content-item-img" mode="widthFix" data-index="{{index}}" bind:tap="goto"></image>
+    <view class="content-item-box">
+      <view class="content-item-title">{{data.name}}</view>
+      <view class="content-item-name">
+        <view style="display: flex; flex-direction: row;">
+          <image src="{{data.avatarUrl}}" mode="aspectFill" class="content-item-avatar"></image>
+          <view>{{data.nickname}}</view>
+        </view>
+      </view>
+      <view style="display: flex; flex-direction: row; position: relative;">
+        <view wx:for="{{data.tags}}">
+          <view class="content-item-heart">{{item}}</view>
+        </view>
+        <image class="song_item_add" style="position: absolute; right: 15rpx;" src="/image/add-circle.png" wx:if="{{!addMap[index]}}" bind:tap="add" data-index="{{index}}"></image>
+        <image class="song_item_add" style="position: absolute; right: 15rpx;" src="/image/minus-circle.png" wx:if="{{addMap[index]}}" bind:tap="delete" data-index="{{index}}"></image>
+      </view>
+    </view>
+  </view>
+</template>

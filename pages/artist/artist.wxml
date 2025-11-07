@@ -1,0 +1,107 @@
+<view style="background-color: #ffffff;">
+  <view class="head">
+    <image src="/image/返回.png" style="position: absolute; width:60rpx;height:60rpx;margin-top: 80rpx; z-index: 100000; margin-left: 20rpx;" bind:tap="onReture" />
+    <view class="head-title">歌手</view>
+    <view class="head-swiper">
+      <view class="head-list {{currentTab==0?'active':''}}" bind:tap="handChangeIndex" data-current="0">
+        <view class="head-bg">全部</view>
+        <view wx:if="{{currentTab==0}}" class="line"></view>
+      </view>
+      <view class="head-list {{currentTab==1?'active':''}}" bind:tap="handChangeIndex" data-current="1">
+        <view class="head-bg">华语</view>
+        <view wx:if="{{currentTab==1}}" class="line"></view>
+      </view>
+      <view class="head-list {{currentTab==2?'active':''}}" bind:tap="handChangeIndex" data-current="2">
+        <view class="head-bg">欧美</view>
+        <view wx:if="{{currentTab==2}}" class="line"></view>
+      </view>
+      <view class="head-list {{currentTab==3?'active':''}}" bind:tap="handChangeIndex" data-current="3">
+        <view class="head-bg">日本</view>
+        <view wx:if="{{currentTab==3}}" class="line"></view>
+      </view>
+      <view class="head-list {{currentTab==4?'active':''}}" bind:tap="handChangeIndex" data-current="4">
+        <view class="head-bg">韩国</view>
+        <view wx:if="{{currentTab==4}}" class="line"></view>
+      </view>
+      <view class="head-list {{currentTab==5?'active':''}}" bind:tap="handChangeIndex" data-current="5">
+        <view class="head-bg">其他</view>
+        <view wx:if="{{currentTab==5}}" class="line"></view>
+      </view>
+    </view>
+  </view>
+
+  <swiper class="body" style="overflow-y: auto;" current="{{currentTab}}" bindchange="currentTabChange">
+    <swiper-item style="width: 100%; height: 100%; overflow-y: auto;">
+      <template is='artistList' data="{{artistLists: artistLists, list: list}}"></template>
+    </swiper-item>
+    <swiper-item style="width: 100%; height: 100%; overflow-y: auto;">
+      <template is='artistList' data="{{artistLists: artistLists, list: list}}"></template>
+    </swiper-item>
+    <swiper-item style="width: 100%; height: 100%; overflow-y: auto;">
+      <template is='artistList' data="{{artistLists: artistLists, list: list}}"></template>
+    </swiper-item>
+    <swiper-item style="width: 100%; height: 100%; overflow-y: auto;">
+      <template is='artistList' data="{{artistLists: artistLists, list: list}}"></template>
+    </swiper-item>
+    <swiper-item style="width: 100%; height: 100%; overflow-y: auto;">
+      <template is='artistList' data="{{artistLists: artistLists, list: list}}"></template>
+    </swiper-item>
+    <swiper-item style="width: 100%; height: 100%; overflow-y: auto;">
+      <template is='artistList' data="{{artistLists: artistLists, list: list}}"></template>
+    </swiper-item>
+  </swiper>
+</view>
+
+<view class="body-search {{search}}">
+  <input bindinput="getSearch" wx:if="{{search == 'search'}}" />
+  <image class="body-search-img" bind:tap="showSearch" src="/image/搜索 (2).png"></image>
+</view>
+
+<scroll-view class="input_box" scroll-y="true" wx:if="{{tipsShow == 1}}">
+  <view wx:for="{{Searchlist}}" class="Searchlist" data-item="{{item}}" bind:tap="goto">
+    {{item.name}}
+    <image bind:tap="showSearch" src="/image/搜索小.png"></image>
+  </view>
+</scroll-view>
+
+<template name="artistList">
+  <view class="body-text">猜 你 喜 欢
+  </view>
+  <scroll-view scroll-x="true" class="body-bg">
+    <view class="body-bg-ar" wx:for="{{artistLists}}" wx:key="id">
+      <image src="{{item.picUrl}}" class="body-bg-ar-img" data-item="{{item}}" bind:tap="goto"></image>
+      <view style="width: 100%; height: 50rpx; display: flex; align-items: center;justify-content: center;">
+        <view>{{item.name}}</view>
+      </view>
+      <view data-item="{{item.id + ',' + item.name + ',' + index}}" bind:tap="handFocus" wx:if="{{item.count == 0}}" class="body-bg-foucs">
+        <view>立即关注</view>
+      </view>
+      <view data-item="{{item.id + ',' + item.name + ',' + index}}" bind:tap="handChangeFocus" wx:if="{{item.count == 1}}" class="body-bg-foucs">
+        <view>已关注</view>
+      </view>
+      <view wx:if="{{item.count == undefined}}" class="body-bg-foucs">
+        <view>未登录</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="body-bg-more">
+    <view style="margin-left: 40rpx; font-size: large; font-weight: bold; width: 70%; height: 100rpx; display: flex; align-items: center;">更 多 歌 手</view>
+    <scroll-view style="height: 90%; width: 100%;" scroll-y="true">
+      <view class="body-bg-more-ar" wx:for="{{list}}" wx:key="id">
+        <image src="{{item.picUrl}}" data-item="{{item}}" bind:tap="goto"></image>
+        <view class="body-bg-more-ar-name">{{item.name}}</view>
+        <view data-item="{{item.id + ',' + item.name }}" bind:tap="handFocus" wx:if="{{item.count == 0}}" class="body-bg-more-foucs">
+          <view>立即关注</view>
+        </view>
+        <view data-item="{{item.id + ',' + item.name}}" bind:tap="handChangeFocus" wx:if="{{item.count == 1}}" class="body-bg-more-foucs">
+          <view>已关注</view>
+        </view>
+
+        <view wx:if="{{item.count == undefined}}" class="body-bg-more-foucs">
+          <view>未登录</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</template>

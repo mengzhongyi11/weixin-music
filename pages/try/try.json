@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "cilck-playlist" : "/playlist/index"
+  }
+}

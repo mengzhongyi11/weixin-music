@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "My-song": "/Song/index",
+    "listen_song": "/listen_song/index",
+    "share": "/share/share",
+    "van-popup": "/miniprogram_npm/@vant/weapp/popup/index"
+  },
+  "navigationStyle": "custom"
+}

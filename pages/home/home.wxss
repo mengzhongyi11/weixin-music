@@ -1,0 +1,475 @@
+@import "/app.wxss";
+page {
+  background: #fefefe;
+  background-image: linear-gradient(170deg, #90caf9, #e0f7fa 15%, #ffffff 85%);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.input_box {
+  position: fixed;
+  z-index: 10;
+  margin-top: 50rpx;
+  height: 400rpx;
+  width: 570rpx;
+  background-color: #ffffff;
+  border-bottom-left-radius: 50rpx;
+  border-bottom-right-radius: 50rpx;
+}
+
+.Searchlist {
+  width: 100%;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+}
+
+.Searchlist-text {
+  width: 90%;
+  margin-left: 10rpx;
+  white-space: nowrap; /* 防止换行 */
+  overflow: hidden; /* 隐藏超出部分 */
+  text-overflow: ellipsis; /* 显示省略号 */
+}
+
+.highlight {
+  color: red; /* 高亮颜色 */
+  font-weight: bold;
+}
+
+.bg-head {
+  width: 100%;
+  height: 260rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, .15);
+  position: fixed;
+  z-index: 10000;
+  top: 0;
+  background-image: linear-gradient(170deg, #90caf9, #e0f7fa 60%, #ffffff);
+}
+
+.custom-font {
+  font-family: 'MyFont';
+  margin-top: 70rpx;
+  margin-left: 37%;
+  font-size: 50rpx;
+  color: #0081ff;
+  text-shadow: 3px 3px 4px rgba(204, 69, 59, 0.2);
+}
+
+.BOX {
+  position: fixed;
+  justify-content: space-between;
+  top: 11%;
+}
+
+.container {
+  top: 11%;
+  left: 4.5%;
+  width: 580rpx;
+  height: 70rpx;
+  border: 2rpx solid #00bcd4;
+  position: fixed;
+  padding: 20rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+}
+
+.container-image {
+  top: 11.7%;
+  margin-left: 29rpx;
+  position: fixed;
+  z-index: 1000;
+  width: 50rpx;
+  height: 50rpx;
+  left: 3%;
+}
+
+.container::after,
+as .container::before {
+  content: '';
+  position: absolute;
+  inset: -15rpx;
+  border-radius: 50rpx;
+  border: 4rpx solid transparent;
+  /* 初始状态透明 */
+  transition: border-color .3s linear;
+  /* 添加边框颜色的过渡效果 */
+  clip-path: inset(0 0 98% 0);
+  /* 初始剪裁状态 */
+}
+
+.container.active::after,
+.container.active::before {
+  animation: clippath 3s infinite linear;
+  border-color: #1d4c73;
+  /* 改变边框颜色 */
+}
+
+.container.active::after {
+  animation-delay: -1.5s;
+  /* 负延迟，从中间开始动画 */
+}
+
+.container.active:hover {
+  filter: brightness(1.2);
+  /* 增加亮度 */
+}
+
+@keyframes clippath {
+  0%,
+  100% {
+    clip-path: inset(0 0 98% 0);
+  }
+
+  25% {
+    clip-path: inset(0 98% 0 0);
+  }
+
+  50% {
+    clip-path: inset(98% 0 0 0);
+  }
+
+  75% {
+    clip-path: inset(0 0 0 98%);
+  }
+}
+
+
+.input {
+  top: 11.7%;
+  position: fixed;
+  z-index: 1000;
+  width: 380rpx;
+  left: 15%;
+  bottom: 12rpx;
+  height: 40rpx;
+  font-size: 34rpx;
+}
+
+
+.container.active {
+  animation: Change-color .3s linear forwards;
+}
+
+@keyframes Change-color {
+  100% {
+    border: 2rpx solid #112b4d;
+    height: 475rpx;
+  }
+}
+
+
+.mask-bg{
+  width: 100rpx;
+  height: 100rpx;
+  background-color: #f4ffff;
+  border-radius: 50%;
+  z-index: 1001;
+  position: fixed;
+  bottom: 0;
+  left: calc(50% - 50rpx);
+  transform: scale(0);
+}
+
+.mask-bg.show{
+  animation: maskshow .5s linear forwards;
+}
+
+.mask-bg.hide{
+  animation: maskhide .5s linear forwards;
+}
+
+@keyframes maskshow{
+  0%{
+    transform: scale(0);
+  }
+  75%{
+    transform: scale(25);
+  }
+  100%{
+    transform: scale(50);
+  }
+}
+
+@keyframes maskhide{
+  0%{
+    transform: scale(50);
+  }
+  25%{
+    transform: scale(25);
+  }
+  100%{
+    transform: scale(0);
+  }
+}
+
+.btn {
+  left: 83%;
+  top: 10%;
+  position: fixed;
+  z-index: 100005;
+}
+
+.show-btn{
+  z-index: 100005;
+  position: absolute;
+  height: 100rpx;
+  width: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(0,0,0,0);
+  overflow: visible; /* 确保不会限制子元素 */
+}
+
+.show-btn image{
+  width: 50rpx;
+  height: 50rpx;
+}
+
+
+.show-btn.show{
+  animation: btnshow .5s linear forwards;
+}
+
+@keyframes btnshow{
+  0%{
+    transform: rotate(0deg);
+  }
+  100%{
+    transform: rotate(180deg);
+  }
+}
+
+.show-btn.hide{
+  animation: btnhide .5s linear forwards;
+}
+
+@keyframes btnhide{
+  0%{
+    transform: rotate(180deg);
+  }
+  100%{
+    transform: rotate(0deg);
+  }
+}
+
+.menu{
+  position: fixed;
+  width: 100%;
+  z-index: 1002;
+  bottom: 0;
+  bottom: calc(constant(safe-area-inset-bottom)+200rpx);
+  bottom: calc(env(safe-area-inset-bottom)+200rpx);
+}
+
+.menu-list{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.Icon {
+   width: 100%;
+   height: 250rpx;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   animation: outer .5s linear forwards;
+   animation-delay: calc(0.1*var(--d));
+}
+
+.item {
+  width: 130rpx;
+  height: 130rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+}
+
+.item image {
+  width: 70%;
+  height: 70%;
+}
+
+.menu-item{
+  width: 100%;
+  height: 200rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  animation: outer .5s linear forwards;
+  animation-delay: calc(0.1*var(--d));
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 80%;
+}
+
+.list-bg {
+  background-color: rgb(0,0,0,0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 180rpx;
+  height: 120rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+  color: #ff6f9b;
+}
+
+@keyframes outer{
+  0%{
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  60%{
+    transform: translateY(-20%);
+  }
+  80%{
+    transform: translateY(10%);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.box {
+  width: 95%;
+  height: 280rpx;
+  margin-top: 280rpx;
+  margin-left: 10rpx;
+  display: flex;
+  flex-direction: row;
+}
+
+.vertical-text {
+  position: absolute;
+  z-index: 10;
+  font-family: 'MyFont2';
+  font-size: 33rpx;
+  margin-top: 10rpx;
+  width: 30rpx;
+  height: 200rpx;
+  word-wrap: break-word; /* 在必要时在单词内换行 */
+  word-break: break-all; /* 在任何字符处换行 */
+  /* overflow: hidden; 隐藏超出部分 */
+  writing-mode: vertical-lr; /* 从左到右竖排 */
+  text-orientation: upright; /* 保持文字方向为竖直 */
+  color: #fff;
+}
+
+.box-first {
+  width: 33%;
+  height: 98%;
+  margin-left: 15rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  border-radius: 15rpx;
+}
+
+.box-scond {
+  width: 28%;
+  height: 98%;
+  margin-left: 15rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.box-third {
+  width: 100%;
+  height: 48%;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, .15);
+}
+
+.bg {
+  width: 94%;
+  margin-left: 20rpx;
+  height: 610rpx;
+  margin-top: 20rpx;
+  border-radius: 15rpx;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10rpx 16rpx rgba(204, 69, 59, 0.2);
+}
+
+.bg-head1 {
+   width: 100%;
+   height: 85rpx;
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+}
+
+.bg-head1 image {
+  margin-left: 400rpx;
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.text {
+  font-family: 'MyFont1';
+  font-size: 43rpx;
+  font-weight: bold;
+  margin: 20rpx; 
+  text-shadow: 3px 3px 4px rgba(204, 69, 59, 0.2);
+}
+
+.line {
+  margin-top: 80rpx;
+  position: fixed;
+  z-index: 10;
+  width: 94%;
+  height: 7rpx;
+  background-color: rgba(204, 69, 59, 0.2);
+} 
+
+.container1-head {
+  width: 100%;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+}
+
+.container1-head text{
+   font-size: 35rpx;
+   margin-left: 30rpx;
+}
+
+.container1-head image {
+  width: 60rpx;
+  height: 60rpx;
+  margin-left: 470rpx;
+}
+
+.container2-head {
+  width: 100%;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.container2-head image {
+  margin-left: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+
+
+

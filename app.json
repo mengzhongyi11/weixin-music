@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/home/home",
+    "pages/sort/sort",
+    "pages/songlist/songlist",
+    "pages/try/try",
+    "pages/song/song",
+    "pages/video/video",
+    "pages/space/space",
+    "pages/login/login",
+    "pages/setting/setting",
+    "pages/heart/heart",
+    "pages/publish/publish",
+    "pages/total/total",
+    "pages/channel/channel",
+    "pages/find/find",
+    "pages/player/player",
+    "pages/listDay/listDay",
+    "pages/artist/artist",
+    "pages/Password/Password",
+    "pages/Search/Search",
+    "pages/Dy/Dy"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "云  上  乐",
+    "navigationBarBackgroundColor": "#e0f7fa"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#A2A9B0",
+    "selectedColor": "#FF7D07",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/channel/channel",
+        "text": "频道"
+      },
+      {
+        "pagePath": "pages/player/player",
+        "text": "动态"
+      },
+      {
+        "pagePath": "pages/find/find",
+        "text": "发现"
+      }
+    ]
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

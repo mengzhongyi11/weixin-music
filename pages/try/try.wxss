@@ -1,0 +1,25 @@
+.content-item-img {
+  width: 400rpx;
+  height: 400rpx;
+  position: relative;
+  left: -10%;
+}
+
+.content-item-img.show {
+  animation: Show_mv .3s linear forwards;
+}
+
+@keyframes Show_mv {
+  0% {
+    width: 400rpx;
+    height: 400rpx;
+    position: fixed;
+    z-index: 1000;
+  }
+  100% {
+    position: fixed;
+    z-index: 1000;
+    width: 700rpx;
+    height: 1000rpx;
+  }
+}

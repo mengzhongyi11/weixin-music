@@ -1,0 +1,154 @@
+.container-box {
+  width: 100%;
+  height: 170rpx;
+  background-color: #ffffff;
+  border-bottom: 2rpx solid #ddd;
+}
+
+.box-head {
+  position: fixed;
+  font-size: 38rpx;
+  top: 5%;
+  left: 42%;
+  letter-spacing: 30rpx;
+}
+
+.containers1 {
+  width: 100%;
+  height: 1460rpx;
+  background-color: #ffffff;
+}
+
+.page {
+  background-color: #ffffff;
+}
+
+.box1 {
+  width: 98%;
+  height: 210rpx;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 2rpx solid #ddd;
+}
+
+.box {
+  width: 98%;
+  height: 130rpx;
+  display: flex;
+  flex-direction: row;
+  border-bottom: 2rpx solid #ddd;
+}
+
+.box-info {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  width: 100%;
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+  background-color: #ffffff;
+  margin-top: 40rpx;
+}
+
+.box-img {
+  margin-top: 30rpx;
+  margin-left: 40rpx;
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+}
+
+.box button {
+  margin-top: 50rpx;
+  margin-left: 450rpx;
+  width: 130rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  font-size: 26rpx;
+}
+
+.img {
+  position: absolute;
+  left: 650rpx;
+  width: 45rpx;
+  height: 45rpx;
+  top: 60rpx;
+}
+
+.img.show {
+  animation: img_below .3s linear forwards;
+}
+
+@keyframes img_below {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes img_upper {
+  0% {
+    transform: rotate(180deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+
+.img.hide {
+  animation: img_upper .3s linear forwards;
+}
+
+.dawn {
+  width: 45%;
+  height: 80rpx;
+  margin-top: 35rpx;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+.bg-bt {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  /* 占满屏幕宽 */
+  height: 100vh;
+  /* 占满屏幕高 */
+  background-color: rgba(0, 0, 0, 0.25);
+  /* 半透明黑色 */
+  z-index: 9999;
+  /* 足够高，盖住所有内容 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-bt-pass {
+  width: 550rpx;
+  background-color: #ffffff;
+  height: 320rpx;
+  border-radius: 15rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bg-bt-pass text {
+  margin-top: 30rpx;
+  font-size: large;
+  height: 15%;
+}
+
+.bg-bt-pass input {
+  margin-top: 30rpx;
+  width: 80%;
+  height: 25%;
+}

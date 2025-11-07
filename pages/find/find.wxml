@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="box">
+    <view class="box-first bg-gradual-pink" style="opacity: 0.8;" bind:tap="goArtist">
+      <image src="/image/1_music92.png" style="opacity: 0.5"></image>
+      <text>歌手</text>
+    </view>
+    <view class="box-first bg-gradual-blue" style="margin-left: 70rpx;" bind:tap="goplayList">
+      <image src="/image/1_music93.png" style="opacity: 0.5"></image>
+      <text>歌单</text>
+    </view>
+  </view>
+
+  <view class="day">
+    <view style="margin-left: 25rpx; font-size: 37rpx; display: flex; flex-direction: row; font-weight: bold; letter-spacing: 4rpx;">T <view style="color: #00bcd4;">O</view>DAY</view>
+    <view class="day-list">
+      <image src="https://tse4-mm.cn.bing.net/th/id/OIP-C.Y56C9qdAkefNd0Kojl4XCAHaE7?w=245&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" mode="aspectFill"></image>
+      <view class="day-list-text">
+        <view style="font-size: 37rpx; font-weight: bold; letter-spacing: 6rpx; margin-top: 10rpx;">今日推荐</view>
+        <view class="list-text">
+          <view style="width: 250rpx;" wx:for="{{list_days}}">
+            <view style="width: 250rpx;" wx:if="{{index < 3}}">
+              <view class="list-imfor">{{item.name}} -- {{item.al.name}}</view>
+            </view>
+          </view>
+          <view style="margin-top: 10rpx;">......</view>
+          <view style="margin-top: 12rpx;" bind:tap="goListday">等30首歌曲已更新 ></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="container-list">
+    <view class="container-list-head">
+      <view style="font-size: 36rpx; letter-spacing: 6rpx; font-weight: 800;">推荐歌单</view>
+      <view style="font-size: 25rpx; letter-spacing: 3rpx; color: rgb(128, 128, 128); margin-left: 8rpx;">· 根据你的口味推荐</view>
+      <view bind:tap="repeat" style="margin-left: 170rpx; font-size: 31rpx; letter-spacing: 3rpx; color: rgb(128, 128, 128);">刷新</view>
+    </view>
+
+    <view class="container-list-bg">
+      <view class="container-list-bg-item" wx:for="{{songLists}}" wx:key="index" data-index="{{index}}" bind:tap="getSonglist">
+        <image src="{{item.picUrl}}" mode="aspectFill"></image>
+        <view class="mask-count">
+          <image src="/image/1_music81.png"></image>
+          <text>{{item.playCount}}</text>
+        </view>
+        <view class="container-list-bg-item-text">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <movable-area class="drag-area">
+    <movable-view direction="all" style="position: relative;" inertia out-of-bounds scale scale-min="0.5" scale-max="3" x="500" y="70">
+      <listen_song id="showSong" bind:eventList="showList" bind:myEvent="onMyEvent" bind:Inset="handleInset"></listen_song>
+    </movable-view>
+  </movable-area>
+</view>
+
+<van-popup show="{{ showPopup }}" round close-icon="close" position="bottom" custom-style="height: 60%" bind:close="onClose">
+  <view class="container1-head">
+    <text>播放歌曲</text>
+    <image src="/image/close.png" style="margin-left: 450rpx;" bind:tap="closeList"></image>
+  </view>
+  <view class="container2-head">
+    <image src="/image/听歌.png" bind:tap="handleListen" style="margin-left: 550rpx;"></image>
+    <image src="/image/删除.png" bind:tap="handDelete"></image>
+  </view>
+  <view class="container1">
+    <My-song list="{{Popuplist}}" showDelete="{{showDelete}}" songlist="{{Show}}" storage="{{storage}}" bind:Inset="handleInset" bind:Delete="Delete"></My-song>
+  </view>
+</van-popup>

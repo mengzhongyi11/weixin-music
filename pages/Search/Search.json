@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "My-song": "/Song/index",
+    "listen_song": "/listen_song/index",
+    "share": "/share/share"
+  },
+  "navigationStyle": "custom"
+}

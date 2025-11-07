@@ -1,0 +1,37 @@
+<view class="page">
+  <image src="/image/返回.png" style="position: absolute; width:60rpx;height:60rpx;left:20rpx;top: 130rpx;" bind:tap="onReture" />
+  <view class="btn_pu" bind:tap="pubilsh">发布</view>
+  <view class="title">
+    <input placeholder="请输入标题" bindinput="onChange" />
+  </view>
+  <view class="body">
+    <textarea placeholder="详细描述你的作品的情况，请尽情发挥你的想象吧~~" auto-height show-confirm-bar="{{false}}" maxlength="200" fixed bindinput="textarea"></textarea>
+    <view class="textarea-end-box">
+      <text>输入的字数不要大于200字</text>
+    </view>
+    <view style="width: 100%; height: 210rpx; display: flex; flex-direction: row; align-items: center;">
+      <view style="margin-left: 30rpx;">
+        <view wx:if="{{fileData == ''}}" style="border-radius: 15rpx; width: 150rpx; height: 150rpx; background-color: #f7f7f7; display: flex; align-items: center; justify-content: center;" bind:tap="afterRead">
+          <image src="/image/camera-fill.png" style="width: 50rpx; height: 50rpx;"></image>
+        </view>
+        <image wx:else="{{fileData !== ''}}" src="{{fileData}}" style="border-radius: 15rpx; width: 150rpx; height: 150rpx;"></image>
+      </view>
+
+      <view style="margin-left: 20rpx;">
+        <view wx:if="{{videoUrl == ''}}" style="width: 150rpx; height: 150rpx; background-color: #f7f7f7; display: flex; align-items: center; justify-content: center; border-radius: 15rpx;">
+          <image src="/image/直播买车.png" style="width: 50rpx; height: 50rpx;" bind:tap="chooseVideo"></image>
+        </view>
+        <view wx:else="{{videoUrl !== ''}}" style="width: 150rpx; height: 150rpx; display: flex; display: flex; align-items: center; justify-content: center; font-size: 32rpx; color: rgb(124, 124, 124); border: 2rpx solid #ddd; border-radius: 15rpx;">上传成功</view>
+      </view>
+    </view>
+
+    <view class="bg-third">
+      <image style="margin-left: 20rpx; width: 80rpx; height: 80rpx; border-radius: 50%;" mode="aspectFill" src="{{pic}}"></image>
+      <view style="margin-left: 20rpx;">
+        <view>{{nickname}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+
