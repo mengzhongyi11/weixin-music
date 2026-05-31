@@ -8,6 +8,7 @@ import {
   fetchData,
   fetchLyrics
 } from "../../utils/index.js"
+import { buildWaterfall } from "../../utils/waterfall.js"
 Page({
 
   /**
@@ -53,8 +54,12 @@ Page({
   getList() {
     const url = 'https://apis.netstart.cn/music/top/playlist/highquality'
     fetchData(url).then((res) => {
+      const songList = res.data.playlists
+      const { leftItems: songLeft, rightItems: songRight } = buildWaterfall(songList)
       this.setData({
-        songList: res.data.playlists
+        songList,
+        songLeft,
+        songRight
       })
     })
   },
@@ -64,8 +69,11 @@ Page({
     fetchData(url).then((res) => {
       let songs = res.data.playlists
       songs.sort((a, b) => b.trackCount - a.trackCount)
+      const { leftItems: newLeft, rightItems: newRight } = buildWaterfall(songs)
       this.setData({
-        newplaylists: songs
+        newplaylists: songs,
+        newLeft,
+        newRight
       })
     })
   },

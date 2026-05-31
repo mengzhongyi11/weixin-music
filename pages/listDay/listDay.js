@@ -3,6 +3,7 @@ import {
   ajax,
   fetchData
 } from "../../utils/index.js"
+import AudioManager from "../../utils/audioManager.js"
 Page({
 
   /**
@@ -45,9 +46,7 @@ Page({
       Popuplist: Data
     })
     wx.setStorageSync('data', Data)
-    const app = getApp();
-    const audioContext = app.globalData.audioContext;
-    audioContext.destroy();
+    AudioManager.getInstance().destroy();
   },
 
   showList() {
@@ -101,15 +100,17 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const list_days = JSON.parse(decodeURIComponent(options.list_days))
-    list_days.forEach(item => {
-      item.dt = (item.dt / 10000).toFixed(1).replace(/\.0$/, '') + '万'
-    });
-    console.log(list_days)
-    this.setData({
-      list_days: list_days
+    const ec = this.getOpenerEventChannel()
+    ec.once('listDays', (list_days) => {
+      list_days.forEach(item => {
+        item.dt = (item.dt / 10000).toFixed(1).replace(/\.0$/, '') + '万'
+      });
+      console.log(list_days)
+      this.setData({
+        list_days: list_days
+      })
+      this.getInfo()
     })
-    this.getInfo()
   },
 
   onReture() {

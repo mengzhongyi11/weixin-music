@@ -274,13 +274,27 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const data = JSON.parse(decodeURIComponent(options.data))
-    const data_url = JSON.parse(decodeURIComponent(options.data_url))
-    const index = JSON.parse(decodeURIComponent(options.index))
+    const ec = this.getOpenerEventChannel()
+    if (ec) {
+      ec.once('videoData', (payload) => {
+        this._initVideo(payload.data, payload.data_url, payload.index, options)
+      })
+    } else {
+      // 降级：URL 参数（2KB 限制）
+      this._initVideo(
+        JSON.parse(decodeURIComponent(options.data)),
+        JSON.parse(decodeURIComponent(options.data_url)),
+        JSON.parse(decodeURIComponent(options.index)),
+        options
+      )
+    }
+  },
+
+  _initVideo(data, data_url, index, options) {
     this.setData({
       index: index
     })
-    if (options.picked !== undefined) {
+    if (options && options.picked !== undefined) {
       const picked = JSON.parse(decodeURIComponent(options.picked))
       this.setData({
         Commont: commontS[picked[index]],

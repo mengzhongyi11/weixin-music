@@ -6,6 +6,7 @@ import {
   ajax,
   fetchData
 } from "../../utils/index.js"
+import AudioManager from "../../utils/audioManager.js"
 Page({
 
   /**
@@ -232,14 +233,10 @@ Page({
     }, 700); // 2秒后隐藏加载提示
     const Data = []
     wx.setStorageSync('data', Data)
-    const app = getApp();
-    const audioContext = app.globalData.audioContext;
-    if(audioContext) {
-      audioContext.destroy()
+    const am = AudioManager.getInstance();
+    if(am) {
+      am.destroy()
     }
-    app.globalData.audioContext = null
-    app.globalData.songData = null
-    app.globalData.second = false
   },
 
   onReture() {

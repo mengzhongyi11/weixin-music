@@ -21,13 +21,13 @@
   <view class="bg-play" wx:if="{{index == 1}}">
     <view class="content">
       <view class="content-left">
-        <block wx:for="{{playlist}}" wx:key="list">
-          <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==0}}"></template>
+        <block wx:for="{{playLeft}}" wx:key="origIndex">
+          <template is='item-data' data="{{...item.item, index: item.origIndex}}"></template>
         </block>
       </view>
       <view class="content-right">
-        <block wx:for="{{playlist}}" wx:key="list">
-          <template is='item-data' data="{{...item, index: index}}" wx:if="{{index % 2==1}}"></template>
+        <block wx:for="{{playRight}}" wx:key="origIndex">
+          <template is='item-data' data="{{...item.item, index: item.origIndex}}"></template>
         </block>
       </view>
     </view>
@@ -37,34 +37,34 @@
     <scroll-view scroll-y="true" style="width: 100%; height: 1420rpx; position: absolute;" class="{{hide}}">
       <view style="height: 100%; width: 100%; display: flex; flex-direction: row;">
         <view class="swiper-left">
-          <view wx:for="{{mv_list}}" wx:key="index" wx:if="{{index % 2 == 0}}">
-            <view class="content-item1" data-index="{{index}}" bind:tap="changeImg">
-              <image src="{{item.data.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}"></image>
+          <view wx:for="{{mvLeft}}" wx:key="origIndex">
+            <view class="content-item1" data-index="{{item.origIndex}}" bind:tap="changeImg">
+              <image src="{{item.item.data.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{item.origIndex}}"></image>
               <view class="content-item-box1">
-                <view class="content-item-title1">{{item.data.name}}</view>
+                <view class="content-item-title1">{{item.item.data.name}}</view>
                 <view class="content-item-name1">
                   <view style="display: flex; flex-direction: row;">
-                    <image src="{{item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar1"></image>
-                    <view>{{item.data.artistName}}</view>
+                    <image src="{{item.item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar1"></image>
+                    <view>{{item.item.data.artistName}}</view>
                   </view>
-                  <view class="content-item-heart1">{{item.data.playCount}}</view>
+                  <view class="content-item-heart1">{{item.item.data.playCount}}</view>
                 </view>
               </view>
             </view>
           </view>
         </view>
         <view class="swiper-left">
-          <view wx:for="{{mv_list}}" wx:key="index" wx:if="{{index % 2 == 1}}">
-            <view class="content-item1" data-index="{{index}}" bind:tap="changeImg">
-              <image src="{{item.data.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}"></image>
+          <view wx:for="{{mvRight}}" wx:key="origIndex">
+            <view class="content-item1" data-index="{{item.origIndex}}" bind:tap="changeImg">
+              <image src="{{item.item.data.cover}}" class="content-item-img1" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{item.origIndex}}"></image>
               <view class="content-item-box1">
-                <view class="content-item-title1">{{item.data.name}}</view>
+                <view class="content-item-title1">{{item.item.data.name}}</view>
                 <view class="content-item-name1">
                   <view style="display: flex; flex-direction: row;">
-                    <image src="{{item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar1"></image>
-                    <view>{{item.data.artistName}}</view>
+                    <image src="{{item.item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar1"></image>
+                    <view>{{item.item.data.artistName}}</view>
                   </view>
-                  <view class="content-item-heart1">{{item.data.playCount}}</view>
+                  <view class="content-item-heart1">{{item.item.data.playCount}}</view>
                 </view>
               </view>
             </view>

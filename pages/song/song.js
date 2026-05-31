@@ -5,7 +5,7 @@ import {
   fetchData,
   fetchLyrics
 } from "../../utils/index.js"
-var duration = 0
+import AudioManager from "../../utils/audioManager.js"
 Page({
 
   /**
@@ -43,13 +43,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const audioContext = app.globalData.audioContext;
+    const am = AudioManager.getInstance();
     const data = app.globalData.songData;
-    duration = app.globalData.duration;
-    const seconds = duration.toFixed(2)
+    const seconds = am.duration.toFixed(2)
     const Duration = this.formatTime(seconds)
-    const eventChannel = audioContext
-    this.progressTime(eventChannel)
+    this._registerTimeCallbacks()
+    this._registerEndedCallbacks()
     this.setData({
       data: data,
       duration: Duration,
@@ -80,22 +79,44 @@ Page({
     }
   },
 
-  progressTime(eventChannel) {
-    if (this.data.cycle === 0) {
+  _registerTimeCallbacks() {
+    const am = AudioManager.getInstance()
+    // 移除旧回调避免重复
+    if (this._boundTimeUpdate) am.removeTimeUpdateCallback(this._boundTimeUpdate)
+    if (this._boundLyricUpdate) am.removeTimeUpdateCallback(this._boundLyricUpdate)
+
+    this._boundTimeUpdate = (currentTime) => {
+      const seconds = currentTime.toFixed(2)
+      const currentTimes = this.formatTime(seconds)
       this.setData({
-        audioContext: eventChannel
+        currentTimes: currentTimes,
+        currentTime: seconds
       })
-      this.data.audioContext.onTimeUpdate(() => {
-        const currentTime = this.data.audioContext.currentTime
-        const seconds = currentTime.toFixed(2)
-        const currentTimes = this.formatTime(seconds)
-        this.setData({
-          currentTimes: currentTimes,
-          currentTime: seconds
-        })
-        this.syncLyric(currentTime)
-      })
-      this.data.audioContext.onEnded(() => {
+      this.syncLyric(currentTime)
+    }
+    am.addTimeUpdateCallback(this._boundTimeUpdate)
+
+    this._boundLyricUpdate = (currentTime) => {
+      const list = this.data.lyricArray
+      if (!list.length) return
+      let idx = 0
+      for (let i = 0; i < list.length; i++) {
+        if (currentTime >= list[i].start) idx = i
+        else break
+      }
+      const { start, duration } = list[idx]
+      const percent = Math.max(0, Math.min(100,
+        ((currentTime - start) / duration) * 100
+      ))
+      this.setData({ activeLine: idx, percent })
+    }
+    am.addTimeUpdateCallback(this._boundLyricUpdate)
+  },
+
+  _registerEndedCallbacks() {
+    const am = AudioManager.getInstance()
+    if (this.data.cycle === 0) {
+      am.setEndedCallback(() => {
         var toSong = true
         if (this.data.Data[this.data.idx + 1] !== undefined) {
           var item = this.data.Data[this.data.idx + 1]
@@ -104,7 +125,7 @@ Page({
         }
       })
     } else if (this.data.cycle === 1) {
-      this.data.audioContext.onEnded(() => {
+      am.setEndedCallback(() => {
         var toSong = true
         if (this.data.Data[this.data.idx] !== undefined) {
           var item = this.data.Data[this.data.idx]
@@ -120,6 +141,7 @@ Page({
     const sec = Math.floor(seconds % 60);
     return `${min}:${sec.toString().padStart(2, '0')}`;
   },
+
   // currentChange() {
   //   var idx = this.data.index
   //   var time = this.data.lyricArray[idx + 1] ? this.data.lyricArray[idx + 1].time - this.data.lyricArray[idx].time : 0;
@@ -170,26 +192,8 @@ Page({
     this.setData({
       lyricArray: lyricArray
     });
-    this.data.audioContext.onTimeUpdate(() => {
-      const t = this.data.audioContext.currentTime
-      let idx = 0;
-      for (let i = 0; i < lyricArray.length; i++) {
-        if (t >= lyricArray[i].start) idx = i;
-        else break;
-      }
-      const {
-        start,
-        duration
-      } = lyricArray[idx]
-      let percent = Math.max(0, Math.min(100,
-        ((t - start) / duration) * 100
-      ));
-      this.setData({
-        activeLine: idx,
-        percent
-      })
-    });
-
+    // 歌词解析完成后重新注册时间回调（包含歌词高亮逻辑）
+    this._registerTimeCallbacks()
   },
 
   // 将时间戳（如 "00:25.606"）转换为秒
@@ -202,15 +206,14 @@ Page({
     this.setData({
       show: 1
     })
-    this.data.audioContext.play()
-    this.currentChange()
+    AudioManager.getInstance().resume()
   },
 
   handPause() {
     this.setData({
       show: 0
     })
-    this.data.audioContext.pause()
+    AudioManager.getInstance().pause()
     console.log(this.data.show)
   },
 
@@ -219,9 +222,8 @@ Page({
     this.setData({
       cycle: 0
     })
-    const audioContext = app.globalData.audioContext
     if (this.data.Data[this.data.idx - 1] !== undefined) {
-      audioContext.destroy()
+      AudioManager.getInstance().destroy()
       var item = this.data.Data[this.data.idx - 1]
       const childComponent = this.selectComponent('#showSong');
       childComponent.strat(item, toSong)
@@ -233,15 +235,14 @@ Page({
     this.setData({
       cycle: 0
     })
-    const audioContext = app.globalData.audioContext
     if (this.data.Data[this.data.idx + 1] !== undefined) {
-      audioContext.destroy()
+      AudioManager.getInstance().destroy()
       var item = this.data.Data[this.data.idx + 1]
       const childComponent = this.selectComponent('#showSong');
       childComponent.strat(item, toSong)
     } else {
       var item = this.data.Data[0]
-      audioContext.destroy()
+      AudioManager.getInstance().destroy()
       const childComponent = this.selectComponent('#showSong');
       childComponent.strat(item, toSong)
     }
@@ -251,14 +252,14 @@ Page({
     this.setData({
       cycle: 1
     })
-    this.progressTime()
+    this._registerEndedCallbacks()
   },
 
   handCloseCycle() {
     this.setData({
       cycle: 0
     })
-    this.progressTime()
+    this._registerEndedCallbacks()
   },
 
   syncLyric(currentTime) {
@@ -277,7 +278,7 @@ Page({
   },
 
   onSliderChange(e) {
-    this.data.audioContext.seek(e.detail.value);
+    AudioManager.getInstance().seek(e.detail.value);
   },
 
   handReture() {

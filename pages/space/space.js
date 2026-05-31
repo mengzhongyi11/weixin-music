@@ -4,6 +4,7 @@ import {
   fetchData,
   fetchLyrics
 } from "../../utils/index.js"
+import { buildWaterfall } from "../../utils/waterfall.js"
 let Commonts = []
 let lists = []
 const app = getApp();
@@ -83,8 +84,11 @@ Page({
             slimData.push(Data)
             commontS.push(commont)
           })
+          const { leftItems, rightItems } = buildWaterfall(slimData)
           this.setData({
             list: slimData,
+            listLeft: leftItems,
+            listRight: rightItems,
             Show: true,
             list_url: urls,
             desc: desc
@@ -263,9 +267,14 @@ Page({
         }
         console.log(this.data.list)
         console.log(this.data.lists)
-        var show = 'end'
         wx.navigateTo({
-          url: `/pages/songlist/songlist?playlists=${encodeURIComponent(JSON.stringify(playlists))}&list=${encodeURIComponent(JSON.stringify(list))}&data=3&show=${encodeURIComponent(JSON.stringify(show))}`
+          url: `/pages/songlist/songlist?data=3`,
+          success: (res) => {
+            res.eventChannel.emit('loadComplete', {
+              songs: playlists,
+              meta: list
+            })
+          }
         })
       })
     })
@@ -334,8 +343,11 @@ Page({
           slimData.push(Data)
           commontS.push(commont)
         })
+        const { leftItems, rightItems } = buildWaterfall(slimData)
         this.setData({
           list: slimData,
+          listLeft: leftItems,
+          listRight: rightItems,
           Show: true,
           list_url: urls,
           desc: desc
@@ -396,21 +408,25 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    if (options.item) {
-      const item = JSON.parse(decodeURIComponent(options.item))
-      this.getFriend(item)
-      this.getDy(item)
-      this.setData({
-        nickname: item.nickname,
-        pic: item.pic,
-      })
-      if (this.data.pic !== '') {
+    const ec = this.getOpenerEventChannel()
+    const hasEventChannel = !!ec
+    if (hasEventChannel) {
+      ec.once('userInfo', (item) => {
+        this.getFriend(item)
+        this.getDy(item)
         this.setData({
-          show: true,
-          heart: true
+          nickname: item.nickname,
+          pic: item.pic,
         })
-      }
-    } else {
+        if (this.data.pic !== '') {
+          this.setData({
+            show: true,
+            heart: true
+          })
+        }
+      })
+    }
+    if (!hasEventChannel) {
       this.querytPubilsh()
       this.getInfo()
     }
@@ -445,7 +461,14 @@ Page({
       console.log(data_url)
 
       wx.navigateTo({
-        url: `/pages/video/video?data=${encodeURIComponent(JSON.stringify(Data))}&data_url=${encodeURIComponent(JSON.stringify(data_url))}&index=${encodeURIComponent(JSON.stringify(Data.data.index))}`
+        url: `/pages/video/video`,
+        success: (res) => {
+          res.eventChannel.emit('videoData', {
+            data: Data,
+            data_url: data_url,
+            index: Data.data.index
+          })
+        }
       })
     }, 500)
   },

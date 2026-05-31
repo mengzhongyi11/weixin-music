@@ -1,6 +1,6 @@
 {
   "compileType": "miniprogram",
-  "libVersion": "trial",
+  "libVersion": "3.11.0",
   "setting": {
     "coverView": true,
     "es6": true,
@@ -14,7 +14,19 @@
       "disablePlugins": [],
       "outputPath": ""
     },
-    "ignoreUploadUnusedFiles": true
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "condition": {},
   "editorSetting": {
@@ -25,5 +37,6 @@
     "ignore": [],
     "include": []
   },
-  "appid": "wxfe0cbc112f44df3f"
+  "appid": "wxfe0cbc112f44df3f",
+  "simulatorPluginLibVersion": {}
 }

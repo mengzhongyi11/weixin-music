@@ -3,6 +3,7 @@ import {
   ajax,
   fetchData,
 } from "../../utils/index.js"
+import { buildWaterfall } from "../../utils/waterfall.js"
 const app = getApp();
 var count1 = 0
 var count = 0
@@ -175,6 +176,8 @@ Page({
           mv_list: slimData,
           desc
         })
+        const { leftItems, rightItems } = buildWaterfall(slimData)
+        this.setData({ leftItems, rightItems })
       }
     }).catch((error) => {
       console.error(error)
@@ -243,6 +246,8 @@ Page({
         mv_list: mv_list,
         desc
       });
+      const { leftItems, rightItems } = buildWaterfall(mv_list)
+      this.setData({ leftItems, rightItems })
       this.dy();
 
       setTimeout(() => {
@@ -368,6 +373,15 @@ Page({
       getApp().globalData.status = 0;
     }
   },
+  /**
+   * 页面滚动 — 控制 TabBar 收起/展开
+   */
+  onPageScroll(e) {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().handlePageScroll(e)
+    }
+  },
+
   /**
    * 生命周期函数--监听页面隐藏
    */

@@ -32,17 +32,17 @@
   <scroll-view scroll-y style="height:100%;">
     <view style="display:flex; justify-content: space-between;">
       <view class="swiper-left">
-        <block wx:for="{{list}}" wx:key="index">
-          <view wx:if="{{index%2==0}}" class="content-item" bind:tap="changeImg" data-index="{{index}}">
-            <image src="{{item.data.cover}}" class="content-item-img" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}" />
+        <block wx:for="{{listLeft}}" wx:key="origIndex">
+          <view class="content-item" bind:tap="changeImg" data-index="{{item.origIndex}}">
+            <image src="{{item.item.data.cover}}" class="content-item-img" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{item.origIndex}}" />
             <view class="content-item-box">
-              <view class="content-item-title">{{item.data.name}}</view>
+              <view class="content-item-title">{{item.item.data.name}}</view>
               <view class="content-item-name">
                 <view style="display:flex;align-items:center;">
-                  <image src="{{item.data.artists[0].img1v1Url || item.data.img}}" mode="aspectFill" class="content-item-avatar" />
-                  <text>{{item.data.artistName}}</text>
+                  <image src="{{item.item.data.artists[0].img1v1Url || item.item.data.img}}" mode="aspectFill" class="content-item-avatar" />
+                  <text>{{item.item.data.artistName}}</text>
                 </view>
-                <text class="content-item-heart">{{item.data.playCount}}</text>
+                <text class="content-item-heart">{{item.item.data.playCount}}</text>
               </view>
             </view>
           </view>
@@ -50,17 +50,17 @@
       </view>
 
       <view class="swiper-left">
-        <block wx:for="{{list}}" wx:key="index">
-          <view wx:if="{{index%2==1}}" class="content-item" bind:tap="changeImg" data-index="{{index}}">
-            <image src="{{item.data.cover}}" class="content-item-img" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{index}}" />
+        <block wx:for="{{listRight}}" wx:key="origIndex">
+          <view class="content-item" bind:tap="changeImg" data-index="{{item.origIndex}}">
+            <image src="{{item.item.data.cover}}" class="content-item-img" mode="aspectFill" bind:tap="toggleEnlarge" data-index="{{item.origIndex}}" />
             <view class="content-item-box">
-              <view class="content-item-title">{{item.data.name}}</view>
+              <view class="content-item-title">{{item.item.data.name}}</view>
               <view class="content-item-name">
                 <view style="display:flex;align-items:center;">
-                  <image src="{{item.data.artists[0].img1v1Url}}" mode="aspectFill" class="content-item-avatar" />
-                  <text>{{item.data.artistName}}</text>
+                  <image src="{{item.item.data.artists[0].img1v1Url || item.item.data.img}}" mode="aspectFill" class="content-item-avatar" />
+                  <text>{{item.item.data.artistName}}</text>
                 </view>
-                <text class="content-item-heart">{{item.data.playCount}}</text>
+                <text class="content-item-heart">{{item.item.data.playCount}}</text>
               </view>
             </view>
           </view>

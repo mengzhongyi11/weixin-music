@@ -3,6 +3,7 @@ import {
   ajax,
   fetchData
 } from "../../utils/index.js"
+import AudioManager from "../../utils/audioManager.js"
 
 let a = 0
 let b = 0
@@ -45,9 +46,7 @@ Page({
       Popuplist: Data
     })
     wx.setStorageSync('data', Data)
-    const app = getApp();
-    const audioContext = app.globalData.audioContext;
-    audioContext.destroy();
+    AudioManager.getInstance().destroy();
   },
 
   showList() {
@@ -162,7 +161,10 @@ Page({
 
   goListday() {
     wx.navigateTo({
-      url: `/pages/listDay/listDay?list_days=${encodeURIComponent(JSON.stringify(this.data.list_days))}`
+      url: `/pages/listDay/listDay`,
+      success: (res) => {
+        res.eventChannel.emit('listDays', this.data.list_days)
+      }
     })
   },
 
@@ -187,39 +189,6 @@ Page({
     a++
     b++
   },
-
-  // getSonglist(e) {
-  //   const index = e.currentTarget.dataset.index
-  //   const id = this.data.songLists[index].id
-  //   const url = `https://apis.netstart.cn/music/playlist/track/all?id=${id}&limit=30`
-  //   fetchData(url).then((res) => {
-  //     this.setData({
-  //       list: res.data.songs
-  //     })
-  //   }).then(() => {
-  //     const url = `https://apis.netstart.cn/music/playlist/detail?id=${id}`
-  //     fetchData(url).then((res) => {
-  //       this.setData({
-  //         lists: res.data.playlist
-  //       })
-  //     }).then(() => {
-  //       var playlists = this.data.list
-  //       console.log(this.data.lists.subscribers)
-  //       var list = {
-  //         coverImgUrl: this.data.lists.coverImgUrl,
-  //         tags: this.data.lists.tags,
-  //         name: this.data.lists.name,
-  //         avatarUrl: this.data.lists.subscribers[1].avatarUrl,
-  //         nickname: this.data.lists.subscribers[1].nickname,
-  //         id: id
-  //       }
-  //       var show = 'end'
-  //       wx.navigateTo({
-  //         url: `/pages/songlist/songlist?playlists=${encodeURIComponent(JSON.stringify(playlists))}&list=${encodeURIComponent(JSON.stringify(list))}&data=-1&show=${encodeURIComponent(JSON.stringify(show))}`
-  //       })
-  //     })
-  //   })
-  // },
 
   // 点击歌单
   getSonglist(e) {
@@ -377,6 +346,15 @@ Page({
    */
   onUnload() {
 
+  },
+
+  /**
+   * 页面滚动 — 控制 TabBar 收起/展开
+   */
+  onPageScroll(e) {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().handlePageScroll(e)
+    }
   },
 
   /**

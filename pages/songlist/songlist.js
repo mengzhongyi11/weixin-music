@@ -3,6 +3,7 @@ import {
   ajax,
   fetchData
 } from "../../utils/index.js"
+import AudioManager from "../../utils/audioManager.js"
 var data = 0
 Page({
 
@@ -76,9 +77,7 @@ Page({
       Popuplist: Data
     })
     wx.setStorageSync('data', Data)
-    const app = getApp();
-    const audioContext = app.globalData.audioContext;
-    audioContext.destroy();
+    AudioManager.getInstance().destroy();
   },
 
   showList() {

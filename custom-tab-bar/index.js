@@ -6,6 +6,8 @@ const app = getApp();
 let idx = -1
 Page({
   data: {
+    tabBarHidden: false,
+    _lastScrollTop: 0,
     // list: [
     //   {
     //     "pagePath": "/pages/home/home",
@@ -208,6 +210,23 @@ Page({
       wx.hideLoading();
     }, 700); 
     res_data = ''
+  },
+
+  /**
+   * 由各 tab 页面的 onPageScroll 调用，控制 TabBar 收起/展开
+   */
+  handlePageScroll(e) {
+    const scrollTop = e.scrollTop
+    if (scrollTop > this.data._lastScrollTop && scrollTop > 100) {
+      if (!this.data.tabBarHidden) {
+        this.setData({ tabBarHidden: true })
+      }
+    } else if (scrollTop < this.data._lastScrollTop) {
+      if (this.data.tabBarHidden) {
+        this.setData({ tabBarHidden: false })
+      }
+    }
+    this.data._lastScrollTop = scrollTop
   },
 
   switchTab(e) {

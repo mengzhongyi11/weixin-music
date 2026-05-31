@@ -2,10 +2,8 @@
   "pages": [
     "pages/index/index",
     "pages/logs/logs",
-    "pages/home/home",
     "pages/sort/sort",
     "pages/songlist/songlist",
-    "pages/try/try",
     "pages/song/song",
     "pages/video/video",
     "pages/space/space",

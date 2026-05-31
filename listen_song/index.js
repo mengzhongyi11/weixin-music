@@ -6,8 +6,7 @@ import {
   fetchData,
   fetchLyrics
 } from "../utils/index.js"
-var oldaudioSrc = ''
-var duration = ''
+import AudioManager from "../utils/audioManager.js"
 Component({
 
   /**
@@ -98,10 +97,10 @@ Component({
 
     toSong() {
       console.log(this.data.data)
-      if (this.data.idx === 1 && duration !== '') {
-        console.log(duration)
+      const am = AudioManager.getInstance()
+      if (this.data.idx === 1 && am.duration > 0) {
         app.globalData.songData = this.data.data;
-        app.globalData.duration = duration;
+        app.globalData.duration = am.duration;
         wx.navigateTo({
           url: '/pages/song/song'
         })
@@ -135,6 +134,36 @@ Component({
       }
     },
 
+    _registerProgressCb() {
+      const am = AudioManager.getInstance()
+      if (this._boundProgressUpdate) {
+        am.removeTimeUpdateCallback(this._boundProgressUpdate)
+      }
+      this._boundProgressUpdate = (currentTime) => {
+        const seconds = am.duration
+        if (seconds > 0) {
+          this.setData({ value: currentTime / seconds * 100 })
+        }
+      }
+      am.addTimeUpdateCallback(this._boundProgressUpdate)
+    },
+
+    _registerEndedCb(toSong) {
+      if (toSong === true) return
+      const am = AudioManager.getInstance()
+      am.setEndedCallback(() => {
+        this.setData({ count: 1, song: '' })
+        am.safeDestroy()
+        const Data = wx.getStorageSync('data')
+        const idx = Data.findIndex(item => item.id === this.data.data.id)
+        if (Data[idx + 1]) {
+          app.globalData.second = false
+          app.globalData.songData = Data[idx + 1]
+          this.showSong(Data[idx + 1])
+        }
+      })
+    },
+
     async showSong(e, toSong) {
       console.log(e)
       const songData = app.globalData.songData;
@@ -145,30 +174,17 @@ Component({
         console.log(1)
         return
       }
+      const am = AudioManager.getInstance()
       const second = app.globalData.second
       if (second === true) {
-        const second = false
-        app.globalData.second = second
+        app.globalData.second = false
         this.setData({
           idx: 1,
           data: e,
           song: 'show'
         })
-        let duration = app.globalData.duration;
-        let audioContext = app.globalData.audioContext
-        let seconds = duration.toFixed(2)
-        audioContext.onTimeUpdate(() => {
-          const currentTime = audioContext.currentTime
-          this.setData({
-            value: currentTime / seconds * 100
-          })
-        })
+        this._registerProgressCb()
         return
-      }
-      let audioContext = app.globalData.audioContext
-      if (e !== undefined && e !== this.data.data && audioContext !== undefined) {
-        audioContext.pause()
-        app.globalData.audioContext = null
       }
       this.Storage(e)
       this.setData({
@@ -178,83 +194,23 @@ Component({
       })
       var id = e.id
       var audioSrc = `https://music.163.com/song/media/outer/url?id=${id}.mp3`
-      if (this.audioContext && typeof this.audioContext.destroy === 'function') {
-        this.audioContext.destroy()
-        console.log(this.audioContext.destroy)
-        this.audioContext = null; // 防止重复调用
-      }
-      await this.listenSong(audioSrc, toSong)
-      if (duration !== '' && toSong === true) {
+      await am.play(audioSrc)
+      this._registerProgressCb()
+      this._registerEndedCb(toSong)
+      am.setErrorCallback((err) => {
+        console.error('音频加载失败', err)
+      })
+      if (toSong === true) {
         this.toSong()
       }
-      this.audioContext.onError((err) => {
-        console.error('音频加载失败', err);
-      })
-    },
-
-    listenSong(audioSrc, toSong) {
-      return new Promise((resolve) => { // ✅ 返回 Promise
-        const ctx = wx.createInnerAudioContext();
-        ctx.src = audioSrc;
-        console.log(audioSrc)
-        ctx.play(); // 开始加载
-
-        let seconds = 0;
-
-        // 关键：等到音频就绪再 resolve
-        ctx.onCanplay(() => {
-          duration = ctx.duration;
-          app.globalData.duration = duration;
-          seconds = duration.toFixed(2);
-          console.log('音频已就绪，总时长：', seconds);
-
-          resolve(); // 通知外部“可以往后走”
-        });
-
-        ctx.onError((err) => {
-          console.error('音频加载失败', err);
-          resolve(); // 失败也放行，避免卡死
-        });
-
-        // 以下逻辑不变
-        ctx.onTimeUpdate(() => {
-          const currentTime = ctx.currentTime;
-          this.setData({
-            value: currentTime / seconds * 100
-          });
-        });
-
-        if (toSong !== true || toSong === undefined) {
-          ctx.onEnded(() => {
-            this.setData({
-              count: 1,
-              song: ''
-            });
-            safeDestroyAudio(ctx); // 用你之前封装的 safeDestroyAudio 更好
-            const Data = wx.getStorageSync('data');
-            const idx = Data.findIndex(item => item.id === this.data.data.id);
-            if (Data[idx + 1]) {
-              app.globalData.second = false;
-              app.globalData.songData = Data[idx + 1];
-              this.showSong(Data[idx + 1]);
-            }
-          });
-        }
-
-        this.audioContext = ctx;
-        app.globalData.audioContext = ctx;
-        oldaudioSrc = audioSrc;
-      });
     },
 
     destroy() {
-      this.audioContext.destroy();
+      AudioManager.getInstance().destroy();
     },
 
     stopSong() {
-      const app = getApp();
-      const audioContext = app.globalData.audioContext;
-      audioContext.pause();
+      AudioManager.getInstance().pause();
       this.setData({
         count: 1,
         song: ''
@@ -263,9 +219,7 @@ Component({
     },
 
     playSong() {
-      const app = getApp();
-      const audioContext = app.globalData.audioContext;
-      audioContext.play();
+      AudioManager.getInstance().resume();
       this.setData({
         count: 0,
         song: 'show'
@@ -279,26 +233,16 @@ Component({
 
     handNext() {
       var Data = wx.getStorageSync('data')
-      var idx = -1
-      for (let index = 0; index < Data.length; index++) {
-        if (Data[index].id === this.data.data.id) {
-          idx = index
-        }
-      }
+      var idx = Data.findIndex(item => item.id === this.data.data.id)
       if (Data[idx + 1] !== undefined) {
-        const second = false
-        app.globalData.second = second
-        var item = Data[idx + 1]
-        console.log(item)
-        app.globalData.songData = item
-        this.showSong(item)
+        app.globalData.second = false
+        app.globalData.songData = Data[idx + 1]
+        this.showSong(Data[idx + 1])
       }
       if (Data[idx + 1] === undefined) {
-        const second = false
-        app.globalData.second = second
-        var item = Data[0]
-        app.globalData.songData = item
-        this.showSong(item)
+        app.globalData.second = false
+        app.globalData.songData = Data[0]
+        this.showSong(Data[0])
       }
     },
 

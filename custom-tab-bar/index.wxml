@@ -10,7 +10,7 @@
   </block>
 </view> -->
 
-<view class="container-head">
+<view class="container-head {{tabBarHidden ? 'hidden' : ''}}">
   <view class="scroll-box">
     <view wx:for="{{list}}" wx:key="id" class="list {{selected === index ? 'active' : ''}}" data-index="{{index}}" data-url="{{item.pagePath}}" catch:tap="switchTab">
       <view class="list-bg">{{item.text}}</view>

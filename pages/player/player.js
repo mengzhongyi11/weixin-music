@@ -3,6 +3,7 @@ import {
   fetchData,
   fetchLyrics
 } from "../../utils/index.js"
+import AudioManager from "../../utils/audioManager.js"
 const app = getApp();
 let lists = []
 Page({
@@ -127,9 +128,14 @@ Page({
         }
         console.log(this.data.list)
         console.log(this.data.lists)
-        var show = 'end'
         wx.navigateTo({
-          url: `/pages/songlist/songlist?playlists=${encodeURIComponent(JSON.stringify(playlists))}&list=${encodeURIComponent(JSON.stringify(list))}&data=3&show=${encodeURIComponent(JSON.stringify(show))}`
+          url: `/pages/songlist/songlist?data=3`,
+          success: (res) => {
+            res.eventChannel.emit('loadComplete', {
+              songs: playlists,
+              meta: list
+            })
+          }
         })
       })
     })
@@ -158,9 +164,7 @@ Page({
       Popuplist: Data
     })
     wx.setStorageSync('data', Data)
-    const app = getApp();
-    const audioContext = app.globalData.audioContext;
-    audioContext.destroy();
+    AudioManager.getInstance().destroy();
   },
 
   showList() {
@@ -425,6 +429,15 @@ Page({
    */
   onUnload() {
 
+  },
+
+  /**
+   * 页面滚动 — 控制 TabBar 收起/展开
+   */
+  onPageScroll(e) {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().handlePageScroll(e)
+    }
   },
 
   /**

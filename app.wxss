@@ -7,7 +7,24 @@
   justify-content: space-between;
   padding: 200rpx 0;
   box-sizing: border-box;
-} 
+}
+
+/* ── 全局悬浮播放器 ── */
+.drag-area {
+  top: 15%;
+  position: fixed;
+  width: 115%;
+  left: -7.8%;
+  height: 80%;
+  z-index: 100; /* 悬浮播放器层 */
+  pointer-events: none;
+}
+
+.drag-area movable-view {
+  pointer-events: auto;
+  width: 130rpx;
+  height: 130rpx;
+}
 
 @import "/colorui/icon.wxss";
 @import "/colorui/main.wxss";

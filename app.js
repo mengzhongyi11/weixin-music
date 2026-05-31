@@ -1,9 +1,10 @@
 // app.js
 App({
   globalData: {
-    commontS: [], // 统一放这里
+    commontS: [],
     pageParams: null,
     status: 0,
+    // 音频相关（由 AudioManager 管理，仅保留作向后兼容）
     songData: null,
     duration: null,
     audioContext: null,
@@ -11,9 +12,9 @@ App({
     id: '',
     position: 0,
     next: false,
-    msg: ''
+    msg: '',
+    userInfo: null
   },
-
 
   onLaunch() {
     // 展示本地存储能力
@@ -27,9 +28,6 @@ App({
         // 发送 res.code 到后台换取 openId, sessionKey, unionId
       }
     })
-  },
-  globalData: {
-    userInfo: null
   },
 
   onShow() {

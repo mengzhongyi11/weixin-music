@@ -86,9 +86,14 @@
   top: 0rpx;
   left: 0;
   right: 0;
-  z-index: 10000;
+  z-index: 10000; /* 头部层 */
   height: 220rpx;
   display: flex;
+  transition: transform 0.3s ease;
+}
+
+.container-head.hidden {
+  transform: translateY(-100%);
 }
 
 .scroll-box {
@@ -270,7 +275,7 @@
   width: 110%;
   left: -10rpx;
   height: 1100rpx;
-  z-index: 1013;
+  z-index: 1001; /* 遮罩层 */
   bottom: 0;
   background-color: #efefef;
   animation: menu-outer .5s linear forwards;
@@ -396,7 +401,7 @@
   top: 100rpx;
   left: 0rpx;
   width: 65%;
-  z-index: 1003;
+  z-index: 1002 /* 遮罩层内容 */;
   height: 250rpx;
   display: flex;
   align-items: center;
@@ -441,7 +446,7 @@
 
 .menu-img {
   position: fixed;
-  z-index: 1003;
+  z-index: 1002 /* 遮罩层内容 */;
   top: -150rpx;
   left: 330rpx;
   height: 90rpx;

@@ -3,6 +3,7 @@ import {
   ajax,
   fetchData
 } from "../../utils/index.js"
+import { buildWaterfall } from "../../utils/waterfall.js"
 const app = getApp();
 var count1 = 0
 var count = 0
@@ -91,8 +92,12 @@ Page({
       name
     }).then((res) => {
       console.log(res.data.data)
+      const playlist = res.data.data
+      const { leftItems: playLeft, rightItems: playRight } = buildWaterfall(playlist)
       this.setData({
-        playlist: res.data.data
+        playlist,
+        playLeft,
+        playRight
       })
     })
   },
@@ -270,6 +275,8 @@ Page({
           mv_list: slimData,
           desc
         })
+        const { leftItems: mvLeft, rightItems: mvRight } = buildWaterfall(slimData)
+        this.setData({ mvLeft, mvRight })
         this.dy()
         setTimeout(() => {
           const {
@@ -379,9 +386,14 @@ Page({
       }
       console.log(playlists)
       console.log(list)
-      const ar = true
       wx.navigateTo({
-        url: `/pages/songlist/songlist?playlists=${encodeURIComponent(JSON.stringify(playlists))}&list=${encodeURIComponent(JSON.stringify(list))}&data=3&ar=${encodeURIComponent(JSON.stringify(ar))}`
+        url: `/pages/songlist/songlist?data=3&ar=true`,
+        success: (res) => {
+          res.eventChannel.emit('loadComplete', {
+            songs: playlists,
+            meta: list
+          })
+        }
       })
     })
   },
@@ -452,7 +464,10 @@ Page({
   goFriend(e) {
     const item = e.currentTarget.dataset.item
     wx.navigateTo({
-      url: `/pages/space/space?item=${encodeURIComponent(JSON.stringify(item))}`,
+      url: '/pages/space/space',
+      success: (res) => {
+        res.eventChannel.emit('userInfo', item)
+      }
     })
   },
 
