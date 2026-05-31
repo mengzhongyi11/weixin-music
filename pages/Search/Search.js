@@ -3,6 +3,7 @@ import {
   ajax,
   fetchData
 } from "../../utils/index.js"
+import { debounce } from "../../utils/debounce.js"
 Page({
 
   /**
@@ -19,6 +20,7 @@ Page({
   },
 
   search(e) {
+    // 同步操作立即执行（清空旧结果）
     this.setData({
       list: [],
       Searchlist: []
@@ -38,7 +40,14 @@ Page({
       this.setData({
         text: text
       })
-      ajax('/data/search', 'POST', {
+      // API 请求防抖
+      this._debouncedSearch(text)
+    }
+  },
+
+  _doSearch(text) {
+    if (!text) return
+    ajax('/data/search', 'POST', {
         text
       }).then((res) => {
         const list = res.data.data
@@ -242,6 +251,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this._debouncedSearch = debounce(this._doSearch.bind(this), 300)
     this.getInfo()
     this.Rankdomsearch()
   },

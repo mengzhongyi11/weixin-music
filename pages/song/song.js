@@ -290,10 +290,11 @@ Page({
   },
 
   onHeart(e) {
+    if (this._heartBusy) return
+    this._heartBusy = true
     const url = '/red/addData'
     const method = 'POST'
     const name = 'song'
-    if (this.properties.display !== '1') {
       var data = this.data.data
       const count = 1
       data.count = count
@@ -338,7 +339,7 @@ Page({
           }
           wx.setStorageSync('data', Data)
         }
-      })
+      }).finally(() => { this._heartBusy = false })
     }
   },
 

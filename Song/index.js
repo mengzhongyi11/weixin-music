@@ -53,6 +53,8 @@ Component({
     },
 
     onHeart(e) {
+      if (this._heartBusy) return
+      this._heartBusy = true
       const url = '/red/addData'
       const method = 'POST'
       const name = 'song'
@@ -103,7 +105,11 @@ Component({
               [`list[${index}].count`]: 1
             })
           }
+        }).catch(() => {}).finally(() => {
+          this._heartBusy = false
         })
+      } else {
+        this._heartBusy = false
       }
     },
 

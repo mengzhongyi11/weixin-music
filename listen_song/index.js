@@ -165,43 +165,44 @@ Component({
     },
 
     async showSong(e, toSong) {
-      console.log(e)
-      const songData = app.globalData.songData;
-      if (songData === null || songData === this.data.data) {
-        return
-      }
-      if (e === undefined || e === this.data.data) {
-        console.log(1)
-        return
-      }
-      const am = AudioManager.getInstance()
-      const second = app.globalData.second
-      if (second === true) {
-        app.globalData.second = false
+      if (this._isBusy) return
+      this._isBusy = true
+      try {
+        console.log(e)
+        const songData = app.globalData.songData;
+        if (songData === null || songData === this.data.data) return
+        if (e === undefined || e === this.data.data) return
+        const am = AudioManager.getInstance()
+        const second = app.globalData.second
+        if (second === true) {
+          app.globalData.second = false
+          this.setData({
+            idx: 1,
+            data: e,
+            song: 'show'
+          })
+          this._registerProgressCb()
+          return
+        }
+        this.Storage(e)
         this.setData({
           idx: 1,
           data: e,
           song: 'show'
         })
+        var id = e.id
+        var audioSrc = `https://music.163.com/song/media/outer/url?id=${id}.mp3`
+        await am.play(audioSrc)
         this._registerProgressCb()
-        return
-      }
-      this.Storage(e)
-      this.setData({
-        idx: 1,
-        data: e,
-        song: 'show'
-      })
-      var id = e.id
-      var audioSrc = `https://music.163.com/song/media/outer/url?id=${id}.mp3`
-      await am.play(audioSrc)
-      this._registerProgressCb()
-      this._registerEndedCb(toSong)
-      am.setErrorCallback((err) => {
-        console.error('音频加载失败', err)
-      })
-      if (toSong === true) {
-        this.toSong()
+        this._registerEndedCb(toSong)
+        am.setErrorCallback((err) => {
+          console.error('音频加载失败', err)
+        })
+        if (toSong === true) {
+          this.toSong()
+        }
+      } finally {
+        this._isBusy = false
       }
     },
 
@@ -247,6 +248,8 @@ Component({
     },
 
     onHeart(e) {
+      if (this._heartBusy) return
+      this._heartBusy = true
       const url = '/red/addData'
       const method = 'POST'
       const name = 'song'
@@ -296,7 +299,9 @@ Component({
             })
             console.log(this.data.data)
           }
-        })
+        }).finally(() => { this._heartBusy = false })
+      } else {
+        this._heartBusy = false
       }
     },
   }
