@@ -4,15 +4,15 @@
 
 ## 部分页面展示：
 
-![](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片1.png)
+![](assets/图片1.png)
 
-![图片2](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片2.png)
+![](assets/图片2.png)
 
-![图片3](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片3.png)
+![](assets/图片3.png)
 
-![图片4](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片4.png)
+![](assets/图片4.png)
 
-![图片5](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片5.png)
+![](assets/图片5.png)
 
 ## 项目信息
 
@@ -21,6 +21,7 @@
 - **开发工具**: 微信开发者工具
 - **构建**: 小程序原生构建（已配置 ES6+, PostCSS, 代码压缩）
 - **后端 API**: 本地 `http://localhost:3001` + 网易云音乐 API
+- **后端地址**：https://github.com/mengzhongyi11/music-node.js.git
 
 ## 环境要求
 
