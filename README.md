@@ -2,6 +2,18 @@
 
 云音乐类微信小程序，支持歌单推荐、音频播放、歌词展示、MV 视频、动态发布等功能。
 
+## 部分页面展示：
+
+![](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片1.png)
+
+![图片2](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片2.png)
+
+![图片3](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片3.png)
+
+![图片4](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片4.png)
+
+![图片5](C:\Users\蒙仲毅\Pictures\Saved Pictures\图片5.png)
+
 ## 项目信息
 
 - **框架**: 微信小程序原生（glass-easel）
